@@ -23,7 +23,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({ background, bg
       {isBackgroundUrl ? (
         <img
           src={resolved}
-          alt="Background"
+          alt="背景"
           className="w-full h-full object-cover transition-opacity duration-700 opacity-100 dark:opacity-80"
           style={imgStyle}
           onError={(e) => {
