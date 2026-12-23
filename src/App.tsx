@@ -86,7 +86,7 @@ const App: React.FC = () => {
   );
 
   useEffect(() => {
-    document.title = siteTitle || "SunNav";
+    document.title = siteTitle || "小七的小破站";
   }, [siteTitle]);
 
   // WebDAV lazy-cron: while the page is open, quietly ask the server to run
