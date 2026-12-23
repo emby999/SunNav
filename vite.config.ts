@@ -10,10 +10,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      selfDestroying: true,
       includeAssets: ["favicon.svg"],
       manifest: {
-        name: "SunNav",
-        short_name: "SunNav",
+        name: "小七的小破站",
+        short_name: "小七的小破站",
         description: "发现精彩网站，探索无限可能 | Discover great sites, explore without limits",
         theme_color: "#ec4899",
         background_color: "#ffffff",
