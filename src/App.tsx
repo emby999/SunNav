@@ -4,7 +4,6 @@ import { FolderOpen } from "./utils/icons";
 import { apiClient } from "./services/apiClient";
 import { LinkCard } from "./components/LinkCard";
 import { SearchBar } from "./components/SearchBar";
-import { SiteSearch } from "./components/SiteSearch";
 import { ToastContainer } from "./components/Toast";
 import { SyncIndicator } from "./components/SyncIndicator";
 import { BackgroundLayer } from "./components/BackgroundLayer";
@@ -213,13 +212,6 @@ const App: React.FC = () => {
             searchEngines={searchEngines}
             searchStyle={searchStyle}
           />
-          <SiteSearch categories={categories} onPick={(catId, subId, itemId) => {
-            actions.handleSubCategoryClick(catId, subId);
-            setTimeout(() => {
-              const el = document.querySelector('[data-link-id="' + itemId + '"]') as HTMLElement | null;
-              if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid var(--theme-primary)"; el.style.borderRadius = "16px"; setTimeout(() => { el.style.outline = ""; }, 2500); }
-            }, 350);
-          }} />
         </section>
 
         <main className="w-full pb-20 relative z-[10] space-y-8">
@@ -246,7 +238,8 @@ const App: React.FC = () => {
 
               <div className="grid gap-3 sm:gap-4 3xl:gap-5 4xl:gap-6 w-full responsive-grid">
                 {visibleSubCategory.items.map((link) => (
-                  <div key={link.id} data-link-id={link.id}><LinkCard
+                  <LinkCard
+                    key={link.id}
                     link={link}
                     cardOpacity={cardOpacity}
                     themeMode={themeMode}
@@ -254,7 +247,7 @@ const App: React.FC = () => {
                     iconScale={iconScale}
                     faviconApi={faviconApi}
                     onVisit={handleVisit}
-                  /></div>
+                  />
                 ))}
               </div>
 
