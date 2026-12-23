@@ -181,7 +181,7 @@ const IconPickerComponent: React.FC<IconPickerProps> = ({
       <div className="max-h-48 overflow-y-auto pr-1 custom-scrollbar space-y-4">
         <div>
           <div className="text-[9px] text-slate-500 uppercase font-black tracking-[0.1em] mb-2 px-1">
-            {searchTerm ? "Search Results" : "Suggested Icons"}
+            {searchTerm ? "搜索结果" : "推荐图标"}
           </div>
           <div className="grid grid-cols-6 gap-1.5">
             {filteredIconNames.map((name) => {
