@@ -58,7 +58,7 @@ export const ToastContainer: React.FC = () => {
           <p className="flex-1 text-xs font-medium leading-relaxed opacity-90">{toast.message}</p>
           <button
             onClick={() => removeToast(toast.id)}
-            aria-label="Dismiss"
+            aria-label="关闭"
             className="opacity-50 hover:opacity-100 transition-opacity"
           >
             <X size={14} />
