@@ -344,10 +344,10 @@ const CategoryNavComponent: React.FC<CategoryNavProps> = ({
 
             <div className="w-[1px] h-5 mx-2 rounded-full bg-slate-400/20 dark:bg-white/10" />
 
-            <button onClick={onSearchClick} className={actionButtonClass} title="Search (⌘K)">
+            <button onClick={onSearchClick} className={actionButtonClass} title="搜索 (⌘K)">
               <Search size={s(18)} />
             </button>
-            <button onClick={toggleLanguage} className={actionButtonClass} title="Switch Language">
+            <button onClick={toggleLanguage} className={actionButtonClass} title="切换语言">
               <Globe size={s(18)} />
             </button>
             <button onClick={cycleThemeMode} title={themeTitle} className={actionButtonClass}>
