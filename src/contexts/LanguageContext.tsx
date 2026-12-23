@@ -18,7 +18,7 @@ export function translate(key: string, params?: Record<string, string>): string 
   let lang: Language = "zh";
   if (typeof window !== "undefined") {
     const saved = localStorage.getItem("sunNavLanguage") as Language | null;
-    if (saved === "en" || saved === "zh") lang = saved;
+    lang = "zh";
   }
   return interpolate(translations[lang][key] || key, params);
 }
@@ -38,7 +38,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window === "undefined") return "zh";
     const savedLang = localStorage.getItem("sunNavLanguage") as Language;
-    return savedLang === "en" || savedLang === "zh" ? savedLang : "zh";
+    return "zh";
   });
 
   const handleSetLanguage = (lang: Language) => {
