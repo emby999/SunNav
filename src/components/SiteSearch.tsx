@@ -10,7 +10,7 @@ export const SiteSearch: React.FC<Props> = ({ categories, onPick }) => {
   const [q, setQ] = useState("");
   const query = q.trim().toLowerCase();
   const results = query
-    ? categories.flatMap((c) =>
+    ? (categories || []).flatMap((c) =>
         c.subCategories.flatMap((s) =>
           s.items
             .filter((i) => i.title.toLowerCase().includes(query) || i.url.toLowerCase().includes(query))
