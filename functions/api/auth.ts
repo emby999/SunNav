@@ -208,10 +208,10 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
         });
       }
 
-      if (newCode.length < 8) {
+      if (newCode.length < 6) {
         return new Response(
           JSON.stringify({
-            error: "New code must be at least 8 characters long",
+            error: "New code must be at least 6 characters long",
           }),
           {
             status: 400,
