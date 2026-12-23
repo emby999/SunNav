@@ -43,7 +43,17 @@ export const Footer: React.FC<FooterProps> = ({ github, links }) => {
       <div className="flex items-center shrink-0">
         <p>
           {t("copyright")} © {new Date().getFullYear()} 小七的小破站
+          <span className="mx-2 opacity-50">|</span>
+          <span className="opacity-80">{t("powered_by")}</span>
         </p>
+        <a
+          href="https://github.com/love-ztm/SunNav"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-1 font-semibold hover:text-[var(--theme-primary)] transition-colors"
+        >
+          Luoli
+        </a>
       </div>
     </footer>
   );
