@@ -1,20 +1,49 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo, useDeferredValue, memo } from "react";
 import { useNavigate } from "react-router-dom";
-import { FolderOpen } from "./utils/icons";
 import { apiClient } from "./services/apiClient";
-import { LinkCard } from "./components/LinkCard";
-import { SearchBar } from "./components/SearchBar";
 import { ToastContainer } from "./components/Toast";
-import { SyncIndicator } from "./components/SyncIndicator";
 import { BackgroundLayer } from "./components/BackgroundLayer";
-import { CategoryNav } from "./components/CategoryNav";
-import { CommandPalette } from "./components/CommandPalette";
-import { Footer } from "./components/Footer";
 import { SkeletonLoader } from "./components/SkeletonLoader";
 import { useDashboardLogic } from "./hooks/useDashboardLogic";
 import { useResponsiveColumns } from "./hooks/useResponsiveColumns";
-import { useViewportScale } from "./hooks/useViewportScale";
 import { useLanguage } from "./contexts/LanguageContext";
+
+
+type WhaleItem = { id: string; title: string; url: string; cat: string; sub: string; iconUrl: string; desc: string; label: string; search: string };
+const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
+  <article>
+    <div className="flex">
+      <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} />
+      <div className="title">
+        <b>{i.title}</b>
+        <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
+      </div>
+      <button className="get" onClick={() => {
+        if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
+          if (!i.url.endsWith(".conf")) {
+            const taskPayload = { task_local: ["0 8 * * * " + i.url + ", tag=" + i.title + ", enabled=true"] };
+            window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(taskPayload));
+            return;
+          }
+          const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
+          window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
+        } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
+          window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
+        } else if (i.cat === "Loon" || i.title === "Loon") {
+          window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
+        } else if (i.cat === "Egern" || i.title === "Egern") {
+          window.location.href = "egern:/profiles/new?name=" + encodeURIComponent(i.title) + "&url=" + encodeURIComponent(i.url);
+        } else if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
+          window.location.href = "sub://" + btoa(i.url);
+        } else if (i.title === "Surge") {
+          window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
+        } else { window.open(i.url, "_blank"); }
+      }}>{i.label}</button>
+      <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
+    </div>
+    {i.desc ? <p className="desc">{i.desc}</p> : null}
+  </article>
+));
 
 const App: React.FC = () => {
   const { state, actions } = useDashboardLogic();
@@ -45,11 +74,11 @@ const App: React.FC = () => {
 
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const viewportScale = useViewportScale();
 
   const [cmdOpen, setCmdOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [catFilter, setCatFilter] = useState("全部"); const [limit, setLimit] = useState(30);
+  const [catFilter, setCatFilter] = useState<string | null>(null);
+  const deferredQuery = useDeferredValue(query);
   const handleSearchClick = useCallback(() => setCmdOpen(true), []);
   const handleVisit = useCallback((linkId: string) => {
     navigator.sendBeacon("/api/visit", JSON.stringify({ linkId }));
@@ -86,6 +115,21 @@ const App: React.FC = () => {
     scaledMaxContainerWidth,
     scaledCardWidth
   );
+
+  const allItems = useMemo<WhaleItem[]>(() => categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({
+    id: i.id, title: i.title, url: i.url, cat: c.title, sub: s2.title,
+    iconUrl: i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb", "100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png",
+    desc: (i.description || "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(),
+    label: ["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0]) ? "导入" : "打开",
+    search: (i.title + (i.description || "") + c.title + s2.title).toLowerCase(),
+  })))), [categories]);
+  const totalCount = useMemo(() => categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0), [categories]);
+  const catTitles = useMemo(() => ["全部", ...categories.map((c) => c.title)], [categories]);
+  const activeCat = catFilter ?? categories[0]?.title ?? "全部";
+  const visibleItems = useMemo(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    return allItems.filter((i) => (activeCat === "全部" || i.cat === activeCat) && (!q || i.search.includes(q)));
+  }, [allItems, activeCat, deferredQuery]);
 
   useEffect(() => {
     document.title = siteTitle || "小七的小破站";
@@ -156,11 +200,6 @@ const App: React.FC = () => {
     );
   }
 
-  const visibleCategory = categories.find((c) => c.id === activeCategory);
-  const visibleSubCategory = visibleCategory?.subCategories.find(
-    (s) => s.id === activeSubCategoryId
-  );
-
   return (
     <div className="min-h-screen relative font-sans flex flex-col" style={{ background: "#eef2f7", color: "#16283f" }}>
       <ToastContainer />
@@ -184,15 +223,15 @@ const App: React.FC = () => {
         .whale h1{font-size:clamp(32px,8.8vw,42px);letter-spacing:-1.2px;margin:17px 0 2px;line-height:1.3;font-weight:800}
         .whale header p{color:var(--muted);font-size:13px;margin:7px 0}
         .whale .stick{position:sticky;top:0;margin-top:-58px;z-index:4;padding:9px 18px 12px;max-width:948px;margin-inline:auto;background:var(--bg)}
-        .whale .search{display:flex;align-items:center;height:49px;border-radius:18px;padding:0 16px;gap:9px;background:var(--glass);border:1px solid #fff5;color:var(--muted);box-shadow:0 5px 18px #2d72af12;}
+        .whale .search{display:flex;align-items:center;height:49px;border-radius:18px;padding:0 16px;gap:9px;background:var(--glass);border:1px solid #fff5;color:var(--muted);}
         .whale .search input{min-width:0;flex:1;outline:none;border:none;background:none;font-size:16px;color:var(--ink)}
-        .whale .opts{display:flex;gap:5px;margin:15px -3px 0;overflow-x:auto;padding-bottom:2px}
+        .whale .opts{display:flex;gap:5px;margin:15px -3px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
         .whale .opts button{flex:none;font-size:14px;height:36px;padding:0 16px;border-radius:18px;color:var(--muted);font-weight:500;border:none;background:none;cursor:pointer}
         .whale .opts .sel{background:var(--ink);color:var(--paper);font-weight:650}
         .whale .row{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 12px}
         .whale .row b{font-size:17px}.whale .row small{font-weight:500;color:var(--muted);margin-left:7px}
         .whale #list{display:grid;grid-template-columns:1fr;gap:12px;padding-bottom:46px}
-        .whale article{content-visibility:auto;contain-intrinsic-size:110px;background:var(--paper);box-shadow:0 5px 18px #3266950a;border-radius:22px;min-width:0;padding:16px;display:flex;flex-direction:column}
+        .whale article{content-visibility:auto;contain-intrinsic-size:auto 110px;background:var(--paper);border-radius:22px;min-width:0;padding:16px;display:flex;flex-direction:column}
         .whale .flex{display:flex;align-items:center;gap:12px}
         .whale .tile{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none;background:var(--pale)}
         .whale .title{min-width:0;flex:1}
@@ -212,7 +251,7 @@ const App: React.FC = () => {
               <button className="round" onClick={handleOpenSettings}>后台</button>
             </nav>
             <h1>规则库</h1>
-            <p>{categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0)} 条规则 · {categories.length} 个分类</p>
+            <p>{totalCount} 条规则 · {categories.length} 个分类</p>
           </div>
         </header>
         <div className="stick">
@@ -221,50 +260,15 @@ const App: React.FC = () => {
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能" />
           </div>
           <div className="opts">
-            {["全部", ...categories.map((c) => c.title)].map((t2) => (
-              <button key={t2} className={catFilter === t2 ? "sel" : ""} onClick={() => { setCatFilter(t2); setLimit(30); }}>{t2}</button>
+            {catTitles.map((t2) => (
+              <button key={t2} className={activeCat === t2 ? "sel" : ""} onClick={() => setCatFilter(t2)}>{t2}</button>
             ))}
           </div>
         </div>
         <div className="wrap">
-          <div className="row"><b>{catFilter}<small>{categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title })))).filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase()))).length}</small></b></div>
+          <div className="row"><b>{activeCat}<small>{visibleItems.length}</small></b></div>
           <div id="list">
-            {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
-              .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
-              .map((i) => (
-                <article key={i.id}>
-                  <div className="flex">
-                    <img className="tile" src={i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb","100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt="" loading="lazy" />
-                    <div className="title">
-                      <b>{i.title}</b>
-                      <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
-                    </div>
-                    <button className="get" onClick={() => {
-                      if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
-                        if (!i.url.endsWith(".conf")) {
-                          const taskPayload = { task_local: ["0 8 * * * " + i.url + ", tag=" + i.title + ", enabled=true"] };
-                          window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(taskPayload));
-                          return;
-                        }
-                        const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
-                        window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
-                      } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
-                        window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
-                      } else if (i.cat === "Loon" || i.title === "Loon") {
-                        window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
-                      } else if (i.cat === "Egern" || i.title === "Egern") {
-                        window.location.href = "egern:/profiles/new?name=" + encodeURIComponent(i.title) + "&url=" + encodeURIComponent(i.url);
-                      } else if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
-                        window.location.href = "sub://" + btoa(i.url);
-                      } else if (i.title === "Surge") {
-                        window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
-                      } else { window.open(i.url, "_blank"); }
-                    }}>{["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(i.cat) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0]) ? "导入" : "打开"}</button>
-                    <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
-                  </div>
-                  <p className="desc">{(i.description || "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim()}</p>
-                </article>
-              ))}
+            {visibleItems.map((i) => <WhaleCard key={i.cat + i.id} i={i} />)}
           </div>
         </div>
       </div>
