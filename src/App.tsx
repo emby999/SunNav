@@ -245,8 +245,16 @@ const App: React.FC = () => {
                         window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
                       } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
                         window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
-                      } else if (i.cat === "Loon") {
+                      } else if (i.cat === "Loon" || i.title === "Loon") {
                         window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
+                      } else if (i.cat === "Egern" || i.title === "Egern") {
+                        window.location.href = "egern:/profiles/new?name=" + encodeURIComponent(i.title) + "&url=" + encodeURIComponent(i.url);
+                      } else if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
+                        window.location.href = "sub://" + btoa(i.url);
+                      } else if (i.title === "Surge") {
+                        window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
+                      } else if (i.title === "QuantumultX") {
+                        window.open(i.url, "_blank");
                       } else { window.open(i.url, "_blank"); }
                     }}>{["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(i.cat) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0]) ? "导入" : "打开"}</button>
                     <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
