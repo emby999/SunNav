@@ -147,7 +147,7 @@ const App: React.FC = () => {
   const activeCat = catFilter ?? categories[0]?.title ?? "全部";
   const visibleItems = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
-    return allItems.filter((i) => (q ? i.search.includes(q) : (activeCat === "全部" || i.cat === activeCat)));
+    return allItems.filter((i) => (activeCat === "全部" || i.cat === activeCat) && (!q || i.search.includes(q)));
   }, [allItems, activeCat, deferredQuery]);
 
   useEffect(() => {
