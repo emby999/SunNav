@@ -48,6 +48,8 @@ const App: React.FC = () => {
   const viewportScale = useViewportScale();
 
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [catFilter, setCatFilter] = useState("全部");
   const handleSearchClick = useCallback(() => setCmdOpen(true), []);
   const handleVisit = useCallback((linkId: string) => {
     navigator.sendBeacon("/api/visit", JSON.stringify({ linkId }));
@@ -160,7 +162,7 @@ const App: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen relative selection:bg-[var(--theme-primary)] selection:text-white font-sans flex flex-col text-slate-800 dark:text-slate-100">
+    <div className="min-h-screen relative font-sans flex flex-col" style={{ background: "#eef2f7", color: "#16283f" }}>
       <ToastContainer />
 
       <style>{`
@@ -168,8 +170,6 @@ const App: React.FC = () => {
           --grid-cols: ${effectiveColumns};
         }
       `}</style>
-
-      <BackgroundLayer background={background} bgBlur={bgBlur} />
 
       <CategoryNav
         categories={categories}
@@ -200,69 +200,41 @@ const App: React.FC = () => {
         onOpenChange={setCmdOpen}
       />
 
-      <div
-        className="container mx-auto px-4 3xl:px-8 flex-1 flex flex-col items-center pt-24 md:pt-16 3xl:pt-20 4xl:pt-24 relative z-[10]"
-        style={{ maxWidth: `${scaledMaxContainerWidth}px` }}
-      >
-        <section className="w-full mb-10 3xl:mb-12 4xl:mb-16 animate-fade-in-down relative z-[70] isolation-isolate">
-          <SearchBar
-            themeMode={themeMode}
-            faviconApi={faviconApi}
-            viewportScale={viewportScale}
-            searchEngines={searchEngines}
-            searchStyle={searchStyle}
-          />
-        </section>
-
-        <main className="w-full pb-20 relative z-[10] space-y-8">
-          {visibleSubCategory ? (
-            <div key={visibleSubCategory.id} className="">
-              <div
-                className="flex items-center"
-                style={{
-                  gap: "16px",
-                  marginBottom: "16px",
-                }}
-              >
-                <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-slate-400/30 dark:to-white/20" />
-                <h3
-                  className="font-bold uppercase tracking-[0.2em] px-2 text-slate-400 dark:text-white/50"
-                  style={{ fontSize: "10px" }}
-                >
-                  {visibleSubCategory.title === "Default"
-                    ? visibleCategory?.title
-                    : visibleSubCategory.title}
-                </h3>
-                <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-slate-400/30 dark:to-white/20" />
-              </div>
-
-              <div className="grid gap-3 sm:gap-4 3xl:gap-5 4xl:gap-6 w-full responsive-grid">
-                {visibleSubCategory.items.map((link) => (
-                  <LinkCard
-                    key={link.id}
-                    link={link}
-                    cardOpacity={cardOpacity}
-                    themeMode={themeMode}
-                    scaledCardHeight={scaledCardHeight}
-                    iconScale={iconScale}
-                    faviconApi={faviconApi}
-                    onVisit={handleVisit}
-                  />
-                ))}
-              </div>
-
-              {visibleSubCategory.items.length === 0 && (
-                <div className="text-center py-16 flex flex-col items-center gap-3 text-slate-400 dark:text-white/20">
-                  <FolderOpen size={40} strokeWidth={1} />
-                  <p className="text-sm">{t("no_links")}</p>
+      <div className="mx-auto px-5 flex-1 w-full relative z-[10]" style={{ maxWidth: "1180px", paddingTop: "110px" }}>
+        <h1 style={{ fontSize: "42px", fontWeight: 800, color: "#12263f", margin: "10px 0 4px" }}>规则库</h1>
+        <div style={{ color: "#7a8ca3", fontSize: "14px" }}>
+          {categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0)} 条 · {categories.length} 个分类
+        </div>
+        <div style={{ position: "sticky", top: 0, background: "#eef2f7", padding: "16px 0 12px", zIndex: 5 }}>
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能"
+            style={{ width: "100%", padding: "14px 18px", border: "none", borderRadius: "16px", fontSize: "16px", boxShadow: "0 2px 10px rgba(30,60,100,.08)", outline: "none", background: "#fff", color: "#16283f" }} />
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "12px" }}>
+            {["全部", ...categories.map((c) => c.title)].map((t2) => (
+              <button key={t2} onClick={() => setCatFilter(t2)}
+                style={{ border: "none", background: catFilter === t2 ? "#12263f" : "transparent", color: catFilter === t2 ? "#fff" : "#5b718c", padding: "8px 16px", borderRadius: "999px", fontSize: "15px", cursor: "pointer", fontWeight: catFilter === t2 ? 700 : 400 }}>{t2}</button>
+            ))}
+          </div>
+        </div>
+        <main className="w-full pb-20">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: "16px" }}>
+            {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
+              .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
+              .map((i) => (
+                <div key={i.id} style={{ background: "#fff", borderRadius: "20px", padding: "18px", boxShadow: "0 2px 12px rgba(30,60,100,.07)" }}>
+                  <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                    <img src={i.icon && i.icon.startsWith("http") ? i.icon : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt=""
+                      style={{ width: "46px", height: "46px", borderRadius: "12px", objectFit: "cover", background: "#eef2f7", flex: "none" }} loading="lazy" />
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: "17px", color: "#16283f", lineHeight: 1.3 }}>{i.title}</div>
+                      <div style={{ color: "#93a5bb", fontSize: "13px", marginTop: "3px" }}>{i.cat} · {i.sub}</div>
+                    </div>
+                    <button onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}
+                      style={{ marginLeft: "auto", flex: "none", border: "none", background: "#e3edfb", color: "#1c5fd6", fontWeight: 700, padding: "7px 16px", borderRadius: "999px", cursor: "pointer", fontSize: "14px" }}>复制</button>
+                  </div>
+                  <div style={{ color: "#66798f", fontSize: "14px", lineHeight: 1.55, marginTop: "12px", wordBreak: "break-all" }}>{i.description || i.url}</div>
                 </div>
-              )}
-            </div>
-          ) : (
-            <div className="text-center py-12 text-slate-400 dark:text-white/30">
-              {t("empty_subcategories")}
-            </div>
-          )}
+              ))}
+          </div>
         </main>
       </div>
 
@@ -274,3 +246,4 @@ const App: React.FC = () => {
 };
 
 export default App;
+
