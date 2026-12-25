@@ -228,8 +228,15 @@ const App: React.FC = () => {
                       <div style={{ fontWeight: 700, fontSize: "17px", color: "#16283f", lineHeight: 1.3 }}>{i.title}</div>
                       <div style={{ color: "#93a5bb", fontSize: "13px", marginTop: "3px" }}>{i.cat} · {i.sub}</div>
                     </div>
-                    <button onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}
-                      style={{ marginLeft: "auto", flex: "none", border: "none", background: "#e3edfb", color: "#1c5fd6", fontWeight: 700, padding: "7px 16px", borderRadius: "999px", cursor: "pointer", fontSize: "14px" }}>复制</button>
+                    <button onClick={() => {
+                        if (i.cat === "Quantumult X" && i.url.endsWith(".conf")) {
+                          const res = encodeURIComponent(JSON.stringify({ rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] }));
+                          window.location.href = "quantumult-x:///add-resource?remote-resource=" + res;
+                        } else if (i.cat === "Loon") {
+                          window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
+                        } else { window.open(i.url, "_blank"); }
+                      }}
+                      style={{ marginLeft: "auto", flex: "none", border: "none", background: "#e3edfb", color: "#1c5fd6", fontWeight: 700, padding: "7px 16px", borderRadius: "999px", cursor: "pointer", fontSize: "14px" }}>导入</button>
                   </div>
                   <div style={{ color: "#66798f", fontSize: "14px", lineHeight: 1.55, marginTop: "12px", wordBreak: "break-all" }}>{i.description || i.url}</div>
                 </div>
