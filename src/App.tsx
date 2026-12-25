@@ -243,10 +243,13 @@ const App: React.FC = () => {
                       if (i.cat === "Quantumult X" && i.url.endsWith(".conf")) {
                         const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
                         window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
+                      } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
+                        window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
                       } else if (i.cat === "Loon") {
                         window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
                       } else { window.open(i.url, "_blank"); }
                     }}>导入</button>
+                    <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
                   </div>
                   <p className="desc">{i.description || i.url}</p>
                 </article>
@@ -263,4 +266,5 @@ const App: React.FC = () => {
 };
 
 export default App;
+
 
