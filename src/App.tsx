@@ -9,7 +9,7 @@ import { useResponsiveColumns } from "./hooks/useResponsiveColumns";
 import { useLanguage } from "./contexts/LanguageContext";
 
 
-type WhaleItem = { id: string; title: string; url: string; cat: string; sub: string; iconUrl: string; desc: string; label: string; search: string };
+type WhaleItem = { id: string; title: string; url: string; cat: string; sub: string; iconUrl: string; desc: string; rawDesc: string; label: string; search: string };
 const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
   <article>
     <div className="flex">
@@ -19,9 +19,11 @@ const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
         <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
       </div>
       <button className="get" onClick={() => {
+        try { navigator.sendBeacon("/api/visit", JSON.stringify({ linkId: i.id })); } catch {}
+        if (i.sub === "面板" || i.cat === "Shadowrocket") { window.open(i.url, "_blank"); return; }
         if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
           if (!i.url.endsWith(".conf")) {
-            const taskPayload = { task_local: ["0 8 * * * " + i.url + ", tag=" + i.title + ", enabled=true"] };
+            const cron = (i.rawDesc.match(/^([0-9*,\/\- ]+?)\s+https?:/) || [])[1] || "0 8 * * *"; const taskPayload = { task_local: [cron + " " + i.url + ", tag=" + i.title + ", enabled=true"] };
             window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(taskPayload));
             return;
           }
@@ -39,7 +41,7 @@ const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
           window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
         } else { window.open(i.url, "_blank"); }
       }}>{i.label}</button>
-      <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
+      <button className="get" onClick={async (e) => { const b = e.target as HTMLButtonElement; try { await navigator.clipboard.writeText(i.url); } catch { const ta = document.createElement("textarea"); ta.value = i.url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); } b.textContent = "已复制"; setTimeout(() => { b.textContent = "复制"; }, 1500); }}>复制</button>
     </div>
     {i.desc ? <p className="desc">{i.desc}</p> : null}
   </article>
@@ -79,7 +81,7 @@ const App: React.FC = () => {
   const [query, setQuery] = useState("");
   const [catFilter, setCatFilter] = useState<string | null>(null);
   const deferredQuery = useDeferredValue(query);
-  const handleSearchClick = useCallback(() => setCmdOpen(true), []);
+  const handleSearchClick = useCallback(() => { const el = document.getElementById("whale-search") as HTMLInputElement | null; el?.scrollIntoView({ block: "center" }); el?.focus(); }, []);
   const handleVisit = useCallback((linkId: string) => {
     navigator.sendBeacon("/api/visit", JSON.stringify({ linkId }));
   }, []);
@@ -106,14 +108,14 @@ const App: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setCmdOpen((o) => !o);
+        handleSearchClick();
       }
       if (
         e.key === "/" &&
         !["INPUT", "TEXTAREA", "SELECT"].includes((e.target as HTMLElement).tagName)
       ) {
         e.preventDefault();
-        setCmdOpen(true);
+        handleSearchClick();
       }
     };
     document.addEventListener("keydown", handleKeyDown);
@@ -136,16 +138,16 @@ const App: React.FC = () => {
   const allItems = useMemo<WhaleItem[]>(() => categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({
     id: i.id, title: i.title, url: i.url, cat: c.title, sub: s2.title,
     iconUrl: i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb", "100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png",
-    desc: (i.description || "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(),
-    label: ["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0]) ? "导入" : "打开",
+    desc: (i.description || "").replace(/^[0-9*,\/\- ]+\s+https?:\/\/\S+.*$/, "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(), rawDesc: i.description || "",
+    label: s2.title !== "面板" && c.title !== "Shadowrocket" && (["Quantumult X","Loon","Clash","Egern","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0])) ? "导入" : "打开",
     search: (i.title + (i.description || "") + c.title + s2.title).toLowerCase(),
   })))), [categories]);
-  const totalCount = useMemo(() => categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0), [categories]);
+  const totalCount = useMemo(() => categories.filter((c) => c.title !== "最常访问").reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0), [categories]);
   const catTitles = useMemo(() => ["全部", ...categories.map((c) => c.title)], [categories]);
   const activeCat = catFilter ?? categories[0]?.title ?? "全部";
   const visibleItems = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
-    return allItems.filter((i) => (activeCat === "全部" || i.cat === activeCat) && (!q || i.search.includes(q)));
+    return allItems.filter((i) => (q ? i.search.includes(q) : (activeCat === "全部" || i.cat === activeCat)));
   }, [allItems, activeCat, deferredQuery]);
 
   useEffect(() => {
@@ -288,13 +290,13 @@ const App: React.FC = () => {
               <button className="round" onClick={handleOpenSettings}>后台</button>
             </nav>
             <h1>配置订阅重写规则库</h1>
-            <p>{totalCount} 条规则 · {categories.length} 个分类</p>
+            <p>{totalCount} 条规则 · {categories.filter((c) => c.title !== "最常访问").length} 个分类</p>
           </div>
         </header>
         <div className="stick">
           <div className="search">
             <span>⌕</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能" />
+            <input id="whale-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能" />
           </div>
           <div className="opts">
             {catTitles.map((t2) => (
