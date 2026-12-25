@@ -289,7 +289,7 @@ const App: React.FC = () => {
               <button className="round" onClick={handleSearchClick}>搜索</button>
               <button className="round" onClick={handleOpenSettings}>后台</button>
             </nav>
-            <h1>配置订阅重写插件规则库</h1>
+            <h1>配置订阅重写插件规则</h1>
             <p>{totalCount} 条规则 · {categories.filter((c) => c.title !== "最常访问").length} 个分类</p>
           </div>
         </header>
