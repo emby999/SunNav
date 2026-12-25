@@ -49,7 +49,7 @@ const App: React.FC = () => {
 
   const [cmdOpen, setCmdOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [catFilter, setCatFilter] = useState("全部");
+  const [catFilter, setCatFilter] = useState("全部"); const [limit, setLimit] = useState(30);
   const handleSearchClick = useCallback(() => setCmdOpen(true), []);
   const handleVisit = useCallback((linkId: string) => {
     navigator.sendBeacon("/api/visit", JSON.stringify({ linkId }));
@@ -222,7 +222,7 @@ const App: React.FC = () => {
           </div>
           <div className="opts">
             {["全部", ...categories.map((c) => c.title)].map((t2) => (
-              <button key={t2} className={catFilter === t2 ? "sel" : ""} onClick={() => setCatFilter(t2)}>{t2}</button>
+              <button key={t2} className={catFilter === t2 ? "sel" : ""} onClick={() => { setCatFilter(t2); setLimit(30); }}>{t2}</button>
             ))}
           </div>
         </div>
@@ -231,7 +231,7 @@ const App: React.FC = () => {
           <div id="list">
             {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
               .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
-              .slice(0, 30).map((i) => (
+              .slice(0, limit).map((i) => (
                 <article key={i.id}>
                   <div className="flex">
                     <img className="tile" src={i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb","100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt="" loading="lazy" />
@@ -266,6 +266,7 @@ const App: React.FC = () => {
                 </article>
               ))}
           </div>
+          <button className="get" style={{display:"block",margin:"0 auto 40px"}} onClick={() => setLimit(limit + 60)}>显示更多</button>
         </div>
       </div>
 
