@@ -192,7 +192,7 @@ const App: React.FC = () => {
         .whale .row{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 12px}
         .whale .row b{font-size:17px}.whale .row small{font-weight:500;color:var(--muted);margin-left:7px}
         .whale #list{display:grid;grid-template-columns:1fr;gap:12px;padding-bottom:46px}
-        .whale article{background:var(--paper);box-shadow:0 5px 18px #3266950a;border-radius:22px;min-width:0;padding:16px;display:flex;flex-direction:column}
+        .whale article{content-visibility:auto;contain-intrinsic-size:110px;background:var(--paper);box-shadow:0 5px 18px #3266950a;border-radius:22px;min-width:0;padding:16px;display:flex;flex-direction:column}
         .whale .flex{display:flex;align-items:center;gap:12px}
         .whale .tile{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none;background:var(--pale)}
         .whale .title{min-width:0;flex:1}
@@ -231,7 +231,7 @@ const App: React.FC = () => {
           <div id="list">
             {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
               .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
-              .slice(0, 60).map((i) => (
+              .slice(0, 30).map((i) => (
                 <article key={i.id}>
                   <div className="flex">
                     <img className="tile" src={i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb","100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt="" loading="lazy" />
@@ -269,9 +269,9 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <SyncIndicator />
+      
 
-      <Footer github={footerGithub} links={footerLinks} />
+      
     </div>
   );
 };
