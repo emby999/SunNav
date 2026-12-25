@@ -240,7 +240,12 @@ const App: React.FC = () => {
                       <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
                     </div>
                     <button className="get" onClick={() => {
-                      if (i.cat === "Quantumult X" && i.url.endsWith(".conf")) {
+                      if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
+                        if (!i.url.endsWith(".conf")) {
+                          const taskPayload = { task_local: ["0 8 * * * " + i.url + ", tag=" + i.title + ", enabled=true"] };
+                          window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(taskPayload));
+                          return;
+                        }
                         const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
                         window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
                       } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
@@ -253,8 +258,6 @@ const App: React.FC = () => {
                         window.location.href = "sub://" + btoa(i.url);
                       } else if (i.title === "Surge") {
                         window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
-                      } else if (i.title === "QuantumultX") {
-                        window.open(i.url, "_blank");
                       } else { window.open(i.url, "_blank"); }
                     }}>{["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(i.cat) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0]) ? "导入" : "打开"}</button>
                     <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
