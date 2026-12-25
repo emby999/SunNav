@@ -13,7 +13,7 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
   <article>
     <div className="flex">
-      <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} />
+      <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} onError={(e) => { const t = e.target as HTMLImageElement; if (!t.src.includes("Global.png")) t.src = "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"; }} />
       <div className="title">
         <b>{i.title}</b>
         <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
