@@ -251,7 +251,7 @@ const App: React.FC = () => {
                     }}>导入</button>
                     <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
                   </div>
-                  <p className="desc">{i.description || i.url}</p>
+                  <p className="desc">{i.description && !i.description.startsWith("http") ? i.description : ""}</p>
                 </article>
               ))}
           </div>
