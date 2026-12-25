@@ -171,78 +171,88 @@ const App: React.FC = () => {
         }
       `}</style>
 
-      <CategoryNav
-        categories={categories}
-        activeCategory={activeCategory}
-        activeSubCategoryId={activeSubCategoryId}
-        onCategoryClick={actions.handleMainCategoryClick}
-        onSubCategoryClick={actions.handleSubCategoryClick}
-        themeMode={themeMode}
-        themeModePreference={actions.themeModePreference}
-        cycleThemeMode={actions.cycleThemeMode}
-        toggleLanguage={actions.toggleLanguage}
-        openSettings={handleOpenSettings}
-        onSearchClick={handleSearchClick}
-        navStyle={navStyle}
-      />
-
-      <CommandPalette
-        categories={categories}
-        themeMode={themeMode}
-        faviconApi={faviconApi}
-        searchEngines={searchEngines}
-        onCategoryClick={actions.handleMainCategoryClick}
-        onSubCategoryClick={actions.handleSubCategoryClick}
-        cycleThemeMode={actions.cycleThemeMode}
-        toggleLanguage={actions.toggleLanguage}
-        navigate={navigate}
-        open={cmdOpen}
-        onOpenChange={setCmdOpen}
-      />
-
-      <div className="mx-auto px-5 flex-1 w-full relative z-[10]" style={{ maxWidth: "1180px", paddingTop: "110px" }}>
-        <h1 style={{ fontSize: "42px", fontWeight: 800, color: "#12263f", margin: "10px 0 4px" }}>规则库</h1>
-        <div style={{ color: "#7a8ca3", fontSize: "14px" }}>
-          {categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0)} 条 · {categories.length} 个分类
-        </div>
-        <div style={{ position: "sticky", top: 0, background: "#eef2f7", padding: "16px 0 12px", zIndex: 5 }}>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能"
-            style={{ width: "100%", padding: "14px 18px", border: "none", borderRadius: "16px", fontSize: "16px", boxShadow: "0 2px 10px rgba(30,60,100,.08)", outline: "none", background: "#fff", color: "#16283f" }} />
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "12px" }}>
+      <style>{`
+        .whale{--bg:#eff6fc;--ink:#102c49;--muted:#526f8b;--glass:#ffffffcc;--paper:#fff;--blue:#086ad7;--pale:#eaf4ff;--sea:#abe3fa;--deep:#5cb5f4;--top:#eaf9ff;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh}
+        .whale *{box-sizing:border-box}
+        .whale header{height:241px;background:linear-gradient(170deg,var(--top),var(--sea) 52%,var(--deep));position:relative;overflow:hidden}
+        .whale header:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 36%);pointer-events:none}
+        .whale .wrap{max-width:948px;margin:auto;padding:0 18px;position:relative}
+        .whale nav{display:flex;align-items:center;height:66px;gap:8px;position:relative;z-index:3}
+        .whale nav b{font-size:15px;font-weight:700;margin-right:auto}
+        .whale .brand{width:30px;height:30px;background:#087bda;color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:800}
+        .whale .round{height:36px;padding:0 14px;border-radius:18px;display:grid;place-items:center;background:var(--glass);border:none;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600}
+        .whale h1{font-size:clamp(32px,8.8vw,42px);letter-spacing:-1.2px;margin:17px 0 2px;line-height:1.3;font-weight:800}
+        .whale header p{color:var(--muted);font-size:13px;margin:7px 0}
+        .whale .stick{position:sticky;top:0;margin-top:-58px;z-index:4;padding:9px 18px 12px;max-width:948px;margin-inline:auto;background:var(--bg)}
+        .whale .search{display:flex;align-items:center;height:49px;border-radius:18px;padding:0 16px;gap:9px;background:var(--glass);border:1px solid #fff5;color:var(--muted);box-shadow:0 5px 18px #2d72af12;backdrop-filter:blur(15px)}
+        .whale .search input{min-width:0;flex:1;outline:none;border:none;background:none;font-size:16px;color:var(--ink)}
+        .whale .opts{display:flex;gap:5px;margin:15px -3px 0;overflow-x:auto;padding-bottom:2px}
+        .whale .opts button{flex:none;font-size:14px;height:36px;padding:0 16px;border-radius:18px;color:var(--muted);font-weight:500;border:none;background:none;cursor:pointer}
+        .whale .opts .sel{background:var(--ink);color:var(--paper);font-weight:650}
+        .whale .row{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 12px}
+        .whale .row b{font-size:17px}.whale .row small{font-weight:500;color:var(--muted);margin-left:7px}
+        .whale #list{display:grid;grid-template-columns:1fr;gap:12px;padding-bottom:46px}
+        .whale article{background:var(--paper);box-shadow:0 5px 18px #3266950a;border-radius:22px;min-width:0;padding:16px;display:flex;flex-direction:column}
+        .whale .flex{display:flex;align-items:center;gap:12px}
+        .whale .tile{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none;background:var(--pale)}
+        .whale .title{min-width:0;flex:1}
+        .whale .title b{font-size:16px;font-weight:650;letter-spacing:-.2px;overflow-wrap:anywhere}
+        .whale .data{display:flex;gap:7px;font-size:12px;color:var(--muted);margin-top:3px}
+        .whale .get{height:36px;border-radius:20px;background:var(--pale);padding:0 17px;flex:none;color:var(--blue);font-size:14px;font-weight:650;border:none;cursor:pointer}
+        .whale .desc{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+        @media(min-width:700px){.whale #list{grid-template-columns:1fr 1fr}.whale header{height:266px}.whale .stick{margin-top:-34px}.whale h1{margin-top:31px}}
+      `}</style>
+      <div className="whale">
+        <header>
+          <div className="wrap">
+            <nav>
+              <span className="brand">七</span>
+              <b>{siteTitle || "小七的小破站"}</b>
+              <button className="round" onClick={handleSearchClick}>搜索</button>
+              <button className="round" onClick={handleOpenSettings}>后台</button>
+            </nav>
+            <h1>规则库</h1>
+            <p>{categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0)} 条规则 · {categories.length} 个分类 · Loon / Quantumult X</p>
+          </div>
+        </header>
+        <div className="stick">
+          <div className="search">
+            <span>⌕</span>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能" />
+          </div>
+          <div className="opts">
             {["全部", ...categories.map((c) => c.title)].map((t2) => (
-              <button key={t2} onClick={() => setCatFilter(t2)}
-                style={{ border: "none", background: catFilter === t2 ? "#12263f" : "transparent", color: catFilter === t2 ? "#fff" : "#5b718c", padding: "8px 16px", borderRadius: "999px", fontSize: "15px", cursor: "pointer", fontWeight: catFilter === t2 ? 700 : 400 }}>{t2}</button>
+              <button key={t2} className={catFilter === t2 ? "sel" : ""} onClick={() => setCatFilter(t2)}>{t2}</button>
             ))}
           </div>
         </div>
-        <main className="w-full pb-20">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: "16px" }}>
+        <div className="wrap">
+          <div className="row"><b>{catFilter}<small>{categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title })))).filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase()))).length}</small></b></div>
+          <div id="list">
             {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
               .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
               .map((i) => (
-                <div key={i.id} style={{ background: "#fff", borderRadius: "20px", padding: "18px", boxShadow: "0 2px 12px rgba(30,60,100,.07)" }}>
-                  <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                    <img src={i.icon && i.icon.startsWith("http") ? i.icon : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt=""
-                      style={{ width: "46px", height: "46px", borderRadius: "12px", objectFit: "cover", background: "#eef2f7", flex: "none" }} loading="lazy" />
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: "17px", color: "#16283f", lineHeight: 1.3 }}>{i.title}</div>
-                      <div style={{ color: "#93a5bb", fontSize: "13px", marginTop: "3px" }}>{i.cat} · {i.sub}</div>
+                <article key={i.id}>
+                  <div className="flex">
+                    <img className="tile" src={i.icon && i.icon.startsWith("http") ? i.icon : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt="" loading="lazy" />
+                    <div className="title">
+                      <b>{i.title}</b>
+                      <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
                     </div>
-                    <button onClick={() => {
-                        if (i.cat === "Quantumult X" && i.url.endsWith(".conf")) {
-                          const res = encodeURIComponent(JSON.stringify({ rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] }));
-                          window.location.href = "quantumult-x:///add-resource?remote-resource=" + res;
-                        } else if (i.cat === "Loon") {
-                          window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
-                        } else { window.open(i.url, "_blank"); }
-                      }}
-                      style={{ marginLeft: "auto", flex: "none", border: "none", background: "#e3edfb", color: "#1c5fd6", fontWeight: 700, padding: "7px 16px", borderRadius: "999px", cursor: "pointer", fontSize: "14px" }}>导入</button>
+                    <button className="get" onClick={() => {
+                      if (i.cat === "Quantumult X" && i.url.endsWith(".conf")) {
+                        const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
+                        window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
+                      } else if (i.cat === "Loon") {
+                        window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
+                      } else { window.open(i.url, "_blank"); }
+                    }}>导入</button>
                   </div>
-                  <div style={{ color: "#66798f", fontSize: "14px", lineHeight: 1.55, marginTop: "12px", wordBreak: "break-all" }}>{i.description || i.url}</div>
-                </div>
+                  <p className="desc">{i.description || i.url}</p>
+                </article>
               ))}
           </div>
-        </main>
+        </div>
       </div>
 
       <SyncIndicator />
