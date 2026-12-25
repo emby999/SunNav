@@ -13,7 +13,7 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
   <article>
     <div className="flex">
-      <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} onError={(e) => { const t = e.target as HTMLImageElement; if (!t.src.includes("Global.png")) t.src = "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"; }} />
+      <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} onError={(e) => { const t = e.target as HTMLImageElement; if (!t.src.includes("Global.png")) t.src = "/icons/global.png"; }} />
       <div className="title">
         <b>{i.title}</b>
         <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
@@ -137,7 +137,7 @@ const App: React.FC = () => {
 
   const allItems = useMemo<WhaleItem[]>(() => categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({
     id: i.id, title: i.title, url: i.url, cat: c.title, sub: s2.title,
-    iconUrl: i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb", "100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png",
+    iconUrl: i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb", "100x100bb") : "/icons/global.png",
     desc: (i.description || "").replace(/^[0-9*,\/\- ]+\s+https?:\/\/\S+.*$/, "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(), rawDesc: i.description || "",
     label: s2.title !== "面板" && c.title !== "Shadowrocket" && (["Quantumult X","Loon","Clash","Egern","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0])) ? "导入" : "打开",
     search: (i.title + (i.description || "") + c.title + s2.title).toLowerCase(),
@@ -333,6 +333,7 @@ const App: React.FC = () => {
 };
 
 export default App;
+
 
 
 
