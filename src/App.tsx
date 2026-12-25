@@ -221,15 +221,15 @@ const App: React.FC = () => {
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能" />
           </div>
           <div className="opts">
-            {["全部", ...categories.filter((c) => c.title !== "最常访问").map((c) => c.title)].map((t2) => (
+            {["全部", ...categories.map((c) => c.title)].map((t2) => (
               <button key={t2} className={catFilter === t2 ? "sel" : ""} onClick={() => setCatFilter(t2)}>{t2}</button>
             ))}
           </div>
         </div>
         <div className="wrap">
-          <div className="row"><b>{catFilter}<small>{categories.filter((c) => c.title !== "最常访问").flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title })))).filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase()))).length}</small></b></div>
+          <div className="row"><b>{catFilter}<small>{categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title })))).filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase()))).length}</small></b></div>
           <div id="list">
-            {categories.filter((c) => c.title !== "最常访问").flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
+            {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
               .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
               .map((i) => (
                 <article key={i.id}>
