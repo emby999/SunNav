@@ -20,8 +20,10 @@ const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
       </div>
       <button className="get" onClick={() => {
         try { navigator.sendBeacon("/api/visit", JSON.stringify({ linkId: i.id })); } catch {}
-        if (i.sub === "面板" || i.cat === "Shadowrocket") { window.open(i.url, "_blank"); return; }
-        if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
+        if (i.sub === "面板" || i.sub === "共享ID" || (i.cat === "自维仓库" && i.title === "QuantumultX")) { window.open(i.url, "_blank"); return; }
+        if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
+          window.location.href = "shadowrocket://config/add/" + encodeURIComponent(i.url);
+        } else if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
           if (!i.url.endsWith(".conf")) {
             const cron = (i.rawDesc.match(/^([0-9*,\/\- ]+?)\s+https?:/) || [])[1] || "0 8 * * *"; const taskPayload = { task_local: [cron + " " + i.url + ", tag=" + i.title + ", enabled=true"] };
             window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(taskPayload));
@@ -29,19 +31,17 @@ const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
           }
           const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
           window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
-        } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
-          window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
-        } else if (i.cat === "Loon" || i.title === "Loon") {
-          window.location.href = "loon://import?plugin=" + encodeURIComponent(i.url);
-        } else if (i.cat === "Egern" || i.title === "Egern") {
+        } else if (i.cat === "Egern" || i.title === "Egern" || i.title === "Egern DNS") {
           window.location.href = "egern:/profiles/new?name=" + encodeURIComponent(i.title) + "&url=" + encodeURIComponent(i.url);
-        } else if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
-          window.location.href = "sub://" + btoa(i.url);
+        } else if (i.cat === "Loon" || i.title === "Loon") {
+          window.location.href = "loon://import?" + (i.sub === "插件" ? "plugin=" : "sub=") + encodeURIComponent(i.url);
+        } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.title === "Clash" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
+          window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
         } else if (i.title === "Surge") {
           window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
         } else { window.open(i.url, "_blank"); }
       }}>{i.label}</button>
-      <button className="get" onClick={async (e) => { const b = e.target as HTMLButtonElement; try { await navigator.clipboard.writeText(i.url); } catch { const ta = document.createElement("textarea"); ta.value = i.url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); } b.textContent = "已复制"; setTimeout(() => { b.textContent = "复制"; }, 1500); }}>复制</button>
+      <button className="get" onClick={async (e) => { const b = e.target as HTMLButtonElement; let ok = false; try { await navigator.clipboard.writeText(i.url); ok = true; } catch { const ta = document.createElement("textarea"); ta.value = i.url; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch {} ta.remove(); } b.textContent = ok ? "已复制" : "复制失败"; setTimeout(() => { b.textContent = "复制"; }, 1500); }}>复制</button>
     </div>
     {i.desc ? <p className="desc">{i.desc}</p> : null}
   </article>
@@ -139,7 +139,7 @@ const App: React.FC = () => {
     id: i.id, title: i.title, url: i.url, cat: c.title, sub: s2.title,
     iconUrl: i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb", "100x100bb") : "/icons/global.png",
     desc: (i.description || "").replace(/^[0-9*,\/\- ]+\s+https?:\/\/\S+.*$/, "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(), rawDesc: i.description || "",
-    label: s2.title !== "面板" && c.title !== "Shadowrocket" && (["Quantumult X","Loon","Clash","Egern","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0])) ? "导入" : "打开",
+    label: s2.title !== "面板" && s2.title !== "共享ID" && !(c.title === "自维仓库" && i.title === "QuantumultX") && (["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0])) ? "导入" : "打开",
     search: (i.title + (i.description || "") + c.title + s2.title).toLowerCase(),
   })))), [categories]);
   const totalCount = useMemo(() => categories.filter((c) => c.title !== "最常访问").reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0), [categories]);
