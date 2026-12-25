@@ -212,7 +212,7 @@ const App: React.FC = () => {
               <button className="round" onClick={handleOpenSettings}>后台</button>
             </nav>
             <h1>规则库</h1>
-            <p>{categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0)} 条规则 · {categories.length} 个分类 · Loon / Quantumult X</p>
+            <p>{categories.reduce((n, c) => n + c.subCategories.reduce((m, s2) => m + s2.items.length, 0), 0)} 条规则 · {categories.length} 个分类</p>
           </div>
         </header>
         <div className="stick">
@@ -221,15 +221,15 @@ const App: React.FC = () => {
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索应用、规则或功能" />
           </div>
           <div className="opts">
-            {["全部", ...categories.map((c) => c.title)].map((t2) => (
+            {["全部", ...categories.filter((c) => c.title !== "最常访问").map((c) => c.title)].map((t2) => (
               <button key={t2} className={catFilter === t2 ? "sel" : ""} onClick={() => setCatFilter(t2)}>{t2}</button>
             ))}
           </div>
         </div>
         <div className="wrap">
-          <div className="row"><b>{catFilter}<small>{categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title })))).filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase()))).length}</small></b></div>
+          <div className="row"><b>{catFilter}<small>{categories.filter((c) => c.title !== "最常访问").flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title })))).filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase()))).length}</small></b></div>
           <div id="list">
-            {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
+            {categories.filter((c) => c.title !== "最常访问").flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
               .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
               .map((i) => (
                 <article key={i.id}>
