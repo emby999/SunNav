@@ -259,7 +259,7 @@ const App: React.FC = () => {
                     }}>{["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(i.cat) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0]) ? "导入" : "打开"}</button>
                     <button className="get" onClick={(e) => { navigator.clipboard.writeText(i.url); (e.target as HTMLButtonElement).textContent = "已复制"; }}>复制</button>
                   </div>
-                  <p className="desc">{i.description && !i.description.startsWith("http") ? i.description : ""}</p>
+                  <p className="desc">{(i.description || "").replace(/https?:\/\/\S+/g, "").trim()}</p>
                 </article>
               ))}
           </div>
