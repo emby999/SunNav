@@ -231,7 +231,7 @@ const App: React.FC = () => {
           <div id="list">
             {categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({ ...i, cat: c.title, sub: s2.title }))))
               .filter((i) => (catFilter === "全部" || i.cat === catFilter) && (!query || (i.title + i.description + i.cat + i.sub).toLowerCase().includes(query.toLowerCase())))
-              .slice(0, limit).map((i) => (
+              .map((i) => (
                 <article key={i.id}>
                   <div className="flex">
                     <img className="tile" src={i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb","100x100bb") : "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"} alt="" loading="lazy" />
@@ -266,7 +266,6 @@ const App: React.FC = () => {
                 </article>
               ))}
           </div>
-          <button className="get" style={{display:"block",margin:"0 auto 40px"}} onClick={() => setLimit(limit + 60)}>显示更多</button>
         </div>
       </div>
 
