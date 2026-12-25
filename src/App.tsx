@@ -84,6 +84,23 @@ const App: React.FC = () => {
     navigator.sendBeacon("/api/visit", JSON.stringify({ linkId }));
   }, []);
   const handleOpenSettings = useCallback(() => navigate("/admin"), [navigate]);
+  const [themeChoice, setThemeChoice] = useState(() => { try { return localStorage.getItem("oceanTheme") || "auto"; } catch { return "auto"; } });
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const bump = () => setTick((n) => n + 1);
+    media.addEventListener("change", bump);
+    const timer = setInterval(bump, 60000);
+    return () => { media.removeEventListener("change", bump); clearInterval(timer); };
+  }, []);
+  const resolvedTheme = (() => {
+    void tick;
+    if (themeChoice === "system") return window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+    if (themeChoice !== "auto") return themeChoice;
+    const h = new Date().getHours();
+    return h < 5 || h >= 19 ? "night" : h < 8 ? "dawn" : h < 17 ? "day" : "dusk";
+  })();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -244,14 +261,29 @@ const App: React.FC = () => {
         .whale .search:focus-within{outline:2px solid var(--blue)}
         @media(hover:hover){.whale article{transition:transform .2s,box-shadow .2s}.whale article:hover{transform:translateY(-2px);box-shadow:0 8px 26px #1238591b,inset 0 1px var(--edge)}.whale .get:hover{background:var(--blue);color:var(--paper)}}
         .whale .desc{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+        .whale[data-theme="dawn"]{--top:#ffedd7;--sea:#c7eaef;--deep:#79c1df;--wash:#fff7ee;--bg:#f1f6fa;--bg2:#e8f0f6}
+        .whale[data-theme="dusk"]{--top:#ffdcc9;--sea:#fec2b0;--deep:#998adf;--wash:#fff1da;--bg:#f7f3f8;--bg2:#efe9fa;--ink:#312742;--blue:#6848c8;--pale:#f2eeff;--muted:#655973}
+        .whale[data-theme="night"]{color-scheme:dark;--bg:#071424;--bg2:#040e1f;--ink:#eff9ff;--muted:#a0bbd0;--glass:#123150d9;--paper:#102339;--blue:#86ceff;--pale:#1a3957;--sea:#0e4365;--deep:#126493;--top:#09162e;--wash:#0a2740;--edge:#a7cfff30;--shade:#020e1a33}
+        .whale .veil{position:fixed;inset:0;background:#0b223866;z-index:20}
+        .whale .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom));max-width:640px;margin:auto;box-shadow:0 -12px 40px #0b223833}
+        .whale .grab{width:44px;height:5px;border-radius:3px;background:var(--muted);opacity:.35;margin:2px auto 14px}
+        .whale .sheet h2{font-size:21px;margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}
+        .whale .sheet .x{width:38px;height:38px;border-radius:50%;background:var(--pale);color:var(--ink);border:none;font-size:17px;cursor:pointer}
+        .whale .linkgroup{background:var(--pale);border-radius:20px;padding:4px 18px}
+        .whale .linkgroup button{display:flex;width:100%;align-items:center;gap:10px;padding:16px 2px;font-size:16px;color:var(--ink);background:none;border:none;border-bottom:1px solid var(--edge);cursor:pointer;text-align:left}
+        .whale .linkgroup button:last-child{border-bottom:none}
+        .whale .linkgroup button span{margin:auto;color:var(--muted);font-size:14px}
+        .whale .linkgroup button.chosen{color:var(--blue);font-weight:650}
+        .whale .sheet p{color:var(--muted);font-size:14px;line-height:1.6}
         @media(min-width:700px){.whale #list{grid-template-columns:1fr 1fr}.whale header{height:266px}.whale .stick{margin-top:-34px}.whale h1{margin-top:31px}}
       `}</style>
-      <div className="whale">
+      <div className="whale" data-theme={resolvedTheme}>
         <header>
           <div className="wrap">
             <nav>
               <span className="brand">七</span>
               <b>{siteTitle || "小七的小破站"}</b>
+              <button className="round" onClick={() => setThemeOpen(true)}>主题</button>
               <button className="round" onClick={handleSearchClick}>搜索</button>
               <button className="round" onClick={handleOpenSettings}>后台</button>
             </nav>
@@ -276,6 +308,19 @@ const App: React.FC = () => {
             {visibleItems.map((i) => <WhaleCard key={i.cat + i.id} i={i} />)}
           </div>
         </div>
+        {themeOpen ? (<>
+          <div className="veil" onClick={() => setThemeOpen(false)} />
+          <div className="sheet">
+            <div className="grab" />
+            <h2>海洋主题<button className="x" onClick={() => setThemeOpen(false)}>✕</button></h2>
+            <div className="linkgroup">
+              {([["auto","随时间变化"],["system","跟随系统"],["dawn","晨曦浅海"],["day","蔚蓝海域"],["dusk","落日晚霞"],["night","深海极光"]] as const).map(([k,t]) => (
+                <button key={k} className={themeChoice === k ? "chosen" : ""} onClick={() => { setThemeChoice(k); try { localStorage.setItem("oceanTheme", k); } catch {} setThemeOpen(false); }}>{t}{k === "auto" ? <span>推荐</span> : null}{themeChoice === k ? "✓" : ""}</button>
+              ))}
+            </div>
+            <p>自动模式按当地时间切换：05:00 晨曦、08:00 蔚蓝、17:00 晚霞、19:00 深海。减少动态效果请使用系统辅助功能。</p>
+          </div>
+        </>) : null}
       </div>
 
       
