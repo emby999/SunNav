@@ -42,7 +42,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
  },
  "Quantumult X|中国联通签到": {
-  "task": "15 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/unicom10010.js?v=1.1.0, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/unicom.png, tag=中国联通签到, enabled=true",
+  "task": "15 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/unicom10010.js?v=1.1.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/unicom.png, tag=中国联通签到, enabled=true",
   "schedule": "15 8 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
