@@ -14,17 +14,17 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
 const TASK_INFO: Record<string, TaskInfo> = {
  "Quantumult X|中国移动签到": {
-  "task": "5 8 * * * https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_sign_loon.js?v=2.3.8, tag=中国移动签到, enabled=true",
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/toolkit/main/qx/cmcc_sign_loon.js?v=2.3.9, tag=中国移动签到, enabled=true",
   "schedule": "每天 08:05",
-  "version": "v2.3.0",
-  "updated": "2026-12-25",
+  "version": "v2.3.9",
+  "updated": "2026-12-30",
   "steps": [
    "一键导入（需已安装并信任 MitM 证书）",
    "依次登录每个中国移动账号，打开中国移动 App → 我的 → 签到有礼，进入签到页一次完成抓参",
    "每个账号抓参成功会弹通知，之后每天 08:05 自动签到"
   ],
   "mitm": "wx.10086.cn, client.app.coc.10086.cn",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_sign_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/toolkit/main/qx/cmcc_sign_loon.js",
   "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
  },
  "Loon|中国移动签到": {
