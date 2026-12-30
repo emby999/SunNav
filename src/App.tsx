@@ -344,13 +344,13 @@ const copyText = async (text: string, btn?: HTMLElement | null, done = "已复�
   let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch {
     const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch {} ta.remove();
+    document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch { void 0; } ta.remove();
   }
   if (btn) { const old = btn.textContent; btn.textContent = ok ? done : "复制失败"; setTimeout(() => { btn.textContent = old; }, 1500); }
   return ok;
 };
 const importItem = (i: WhaleItem) => {
-  try { navigator.sendBeacon("/api/visit", JSON.stringify({ linkId: i.id })); } catch {}
+  try { navigator.sendBeacon("/api/visit", JSON.stringify({ linkId: i.id })); } catch { void 0; }
   if (i.sub === "面板" || i.sub === "共享ID" || (i.cat === "自维仓库" && i.title === "QuantumultX")) { window.open(i.url, "_blank"); return; }
   if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
     window.location.href = "shadowrocket://config/add/" + encodeURIComponent(i.url);
@@ -376,7 +376,7 @@ const githubUrl = (url: string) => {
   return m ? `https://github.com/${m[1]}/${m[2]}/blob/${m[3]}/${m[4]}` : null;
 };
 
-const WhaleCard = memo(({ i, onOpen }: { i: WhaleItem; onOpen: (i: WhaleItem) => void }) => (
+const WhaleCard = memo(function WhaleCard({ i, onOpen }: { i: WhaleItem; onOpen: (i: WhaleItem) => void }) { return (
   <article onClick={() => onOpen(i)} style={{ cursor: "pointer" }}>
     <div className="flex">
       <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} onError={(e) => { const t = e.target as HTMLImageElement; if (!t.src.includes("Global.png")) t.src = "/icons/global.png"; }} />
@@ -389,7 +389,7 @@ const WhaleCard = memo(({ i, onOpen }: { i: WhaleItem; onOpen: (i: WhaleItem) =>
     </div>
     {i.desc ? <p className="desc">{i.desc}</p> : null}
   </article>
-));
+); });
 
 const App: React.FC = () => {
   const { state, actions } = useDashboardLogic();
@@ -487,7 +487,7 @@ const App: React.FC = () => {
   const allItems = useMemo<WhaleItem[]>(() => categories.flatMap((c) => c.subCategories.flatMap((s2) => s2.items.map((i) => ({
     id: i.id, title: i.title, url: i.url, cat: c.title, sub: s2.title,
     iconUrl: i.icon && i.icon.startsWith("http") ? i.icon.replace("512x512bb", "100x100bb") : "/icons/global.png",
-    desc: (i.description || "").replace(/^[0-9*,\/\- ]+\s+https?:\/\/\S+.*$/, "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(), rawDesc: i.description || "",
+    desc: (i.description || "").replace(/^[0-9*,/\- ]+\s+https?:\/\/\S+.*$/, "").replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").trim(), rawDesc: i.description || "",
     label: s2.title !== "面板" && s2.title !== "共享ID" && !(c.title === "自维仓库" && i.title === "QuantumultX") && (["Quantumult X","Loon","Clash","Egern","Shadowrocket","自维仓库"].includes(c.title) || /\.(conf|yaml|yml|snippet|plugin|js)$/.test(i.url.split("?")[0])) ? "导入" : "打开",
     search: (i.title + (i.description || "") + c.title + s2.title).toLowerCase(),
   })))), [categories]);
@@ -708,7 +708,7 @@ const App: React.FC = () => {
             <h2>海洋主题<button className="x" onClick={() => setThemeOpen(false)}>✕</button></h2>
             <div className="linkgroup">
               {([["auto","随时间变化"],["system","跟随系统"],["dawn","晨曦浅海"],["day","蔚蓝海域"],["dusk","落日晚霞"],["night","深海极光"]] as const).map(([k,t]) => (
-                <button key={k} className={themeChoice === k ? "chosen" : ""} onClick={() => { setThemeChoice(k); try { localStorage.setItem("oceanTheme", k); } catch {} setThemeOpen(false); }}>{t}{k === "auto" ? <span>推荐</span> : null}{themeChoice === k ? "✓" : ""}</button>
+                <button key={k} className={themeChoice === k ? "chosen" : ""} onClick={() => { setThemeChoice(k); try { localStorage.setItem("oceanTheme", k); } catch { void 0; } setThemeOpen(false); }}>{t}{k === "auto" ? <span>推荐</span> : null}{themeChoice === k ? "✓" : ""}</button>
               ))}
             </div>
             <p>自动模式按当地时间切换：05:00 晨曦、08:00 蔚蓝、17:00 晚霞、19:00 深海。减少动态效果请使用系统辅助功能。</p>
