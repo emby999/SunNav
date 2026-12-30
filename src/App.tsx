@@ -14,9 +14,9 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
 const TASK_INFO: Record<string, TaskInfo> = {
  "Quantumult X|中国移动签到": {
-  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.10, tag=中国移动签到, enabled=true",
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.11, tag=中国移动签到, argument=sign, enabled=true\n58 7 * * 3 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.11, tag=中国移动周三抢券, argument=wedgrab, enabled=true\n5 12 * * 6 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.11, tag=中国移动周六抽奖, argument=draw, enabled=true\n5 9 * * 0 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.11, tag=中国移动周日抽奖, argument=draw, enabled=true",
   "schedule": "每天 08:05",
-  "version": "v2.3.10",
+  "version": "v2.3.11",
   "updated": "2026-12-30",
   "steps": [
    "一键导入（需已安装并信任 MitM 证书）",
