@@ -436,7 +436,8 @@ const App: React.FC = () => {
   const [detailText, setDetailText] = useState<string>("");
   const [showRules, setShowRules] = useState(false);
   const [showTask, setShowTask] = useState(false);
-  useEffect(() => { setDetailText(""); setShowRules(false); setShowTask(false); if (!detail || !/\.(conf|snippet|plugin|yaml|yml|js)(\?|$)/.test(detail.url)) return; let live = true; fetch(detail.url).then(r => r.ok ? r.text() : "").then(t => { if (live) setDetailText(t.slice(0, 60000)); }).catch(() => {}); return () => { live = false; }; }, [detail]);
+  const openDetail = (i: WhaleItem) => { setDetailText(""); setShowRules(false); setShowTask(false); setDetail(i); };
+  useEffect(() => { if (!detail || !/\.(conf|snippet|plugin|yaml|yml|js)(\?|$)/.test(detail.url)) return; let live = true; fetch(detail.url).then(r => r.ok ? r.text() : "").then(t => { if (live) setDetailText(t.slice(0, 60000)); }).catch(() => {}); return () => { live = false; }; }, [detail]);
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -665,7 +666,7 @@ const App: React.FC = () => {
         <div className="wrap">
           <div className="row"><b>{activeCat}<small>{visibleItems.length}</small></b></div>
           <div id="list">
-            {visibleItems.map((i) => <WhaleCard key={i.cat + i.id} i={i} onOpen={setDetail} />)}
+            {visibleItems.map((i) => <WhaleCard key={i.cat + i.id} i={i} onOpen={openDetail} />)}
           </div>
         </div>
         
