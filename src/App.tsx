@@ -126,7 +126,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Quantumult X|拼多多多多果园": {
-  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.6, tag=多多果园, enabled=true",
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.7, tag=多多果园, enabled=true\n5 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.7, tag=多多果园水滴瓶, argument=bottle, enabled=true",
   "schedule": "30 7,12,19 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
