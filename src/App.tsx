@@ -70,7 +70,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。原作者 xiaotaiye88。"
  },
  "Quantumult X|中国电信会员抽奖": {
-  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js?v=2.0.0, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/telecom.png, tag=电信会员抽奖, enabled=true",
+  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js?v=2.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/telecom.png, tag=电信会员抽奖, enabled=true",
   "schedule": "0 9 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
