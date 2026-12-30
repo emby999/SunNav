@@ -14,7 +14,7 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
 const TASK_INFO: Record<string, TaskInfo> = {
  "Quantumult X|中国移动签到": {
-  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/toolkit/main/qx/cmcc_sign_loon.js?v=2.3.9, tag=中国移动签到, enabled=true",
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.9, tag=中国移动签到, enabled=true",
   "schedule": "每天 08:05",
   "version": "v2.3.9",
   "updated": "2026-12-30",
@@ -24,7 +24,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "每个账号抓参成功会弹通知，之后每天 08:05 自动签到"
   ],
   "mitm": "wx.10086.cn, client.app.coc.10086.cn",
-  "source": "https://raw.githubusercontent.com/emby999/toolkit/main/qx/cmcc_sign_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js",
   "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
  },
  "Loon|中国移动签到": {
@@ -38,11 +38,11 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "每个账号抓参成功会弹通知，之后每天 08:05 自动签到"
   ],
   "mitm": "wx.10086.cn, client.app.coc.10086.cn",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_sign_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js",
   "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
  },
  "Quantumult X|中国联通签到": {
-  "task": "15 8 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.js, tag=中国联通签到, enabled=true",
+  "task": "15 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/unicom10010.js, tag=中国联通签到, enabled=true",
   "schedule": "15 8 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -70,7 +70,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。原作者 xiaotaiye88。"
  },
  "Quantumult X|中国电信会员抽奖": {
-  "task": "0 9 * * * https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/telecom/telecom_draw.js, tag=电信会员抽奖, enabled=true",
+  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js, tag=电信会员抽奖, enabled=true",
   "schedule": "0 9 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -98,7 +98,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
  },
  "Quantumult X|拼多多打卡": {
-  "task": "18 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.2.0, tag=拼多多打卡, enabled=true",
+  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.0, tag=拼多多打卡, enabled=true",
   "schedule": "每天 08:18",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -108,7 +108,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "之后每天 08:18 自动打卡，也可在插件里手动运行"
   ],
   "mitm": "m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pdddk_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/pdddk_loon.js",
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Loon|拼多多打卡": {
@@ -122,11 +122,11 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "之后每天 08:18 自动打卡，也可在插件里手动运行"
   ],
   "mitm": "m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pdddk_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/pdddk_loon.js",
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Quantumult X|拼多多多多果园": {
-  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.js, tag=多多果园, enabled=true",
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js, tag=多多果园, enabled=true",
   "schedule": "30 7,12,19 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -154,7 +154,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "多多果园三餐领水、滴水壶、达标任务、好友偷水、自动浇水。原作者 xiaotaiye88。"
  },
  "Quantumult X|京东积分换话费": {
-  "task": "38 2,15 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_dwapp.qx.js?v=v202611260704, tag=积分换话费, enabled=true",
+  "task": "38 2,15 * * * https://raw.githubusercontent.com/emby999/whalefall/main/jd_dwapp.qx.js?v=v202611260704, tag=积分换话费, enabled=true",
   "schedule": "每天 02:38 / 15:38",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -164,7 +164,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "每天 02:38、15:38 自动运行"
   ],
   "mitm": "api.m.jd.com, sh.jd.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/jd_dwapp_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/jd_dwapp_loon.js",
   "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
  },
  "Loon|京东积分换话费": {
@@ -178,11 +178,11 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "每天 02:38、15:38 自动运行"
   ],
   "mitm": "api.m.jd.com, sh.jd.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/jd_dwapp_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/jd_dwapp_loon.js",
   "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
  },
  "Quantumult X|QQ音乐签到": {
-  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/qqmusic.js?v=2.0.1, tag=QQ音乐全部任务, enabled=true",
+  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.0.1, tag=QQ音乐全部任务, enabled=true",
   "schedule": "每 5 分钟",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -192,7 +192,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "之后每 5 分钟自动签到、领奖、抽奖，也可在插件里手动运行"
   ],
   "mitm": "u6.y.qq.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/qqmusic_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic_loon.js",
   "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
  },
  "Loon|QQ音乐签到": {
@@ -206,11 +206,11 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "之后每 5 分钟自动签到、领奖、抽奖，也可在插件里手动运行"
   ],
   "mitm": "u6.y.qq.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/qqmusic_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic_loon.js",
   "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
  },
  "Quantumult X|PingMe & WeTalk 签到": {
-  "task": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js?v=1.0.1, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js?v=1.0.1, tag=WeTalk签到与5次视频, enabled=true",
+  "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, tag=WeTalk签到与5次视频, enabled=true",
   "schedule": "每天 08:25 / 08:55",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -220,7 +220,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "之后每天自动签到并领 5 次视频奖励"
   ],
   "mitm": "api.pingmeapp.net, api.wetalkapp.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pingme_wetalk_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/pingme_wetalk_loon.js",
   "desc": "PingMe 与 WeTalk 每日签到 + 5 次视频奖励，自动获取 CK。两 App 逻辑相同，Loon 版合并在一个插件里：PingMe 每天 08:25、WeTalk 每天 08:55。QX 版为两个独立重写。基于 ZenmoFeiShi/Qx 的 pingme.js / wetalk.js v1.0.1 适配。"
  },
  "Loon|PingMe & WeTalk 签到": {
@@ -234,7 +234,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "之后每天自动签到并领 5 次视频奖励"
   ],
   "mitm": "api.pingmeapp.net, api.wetalkapp.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pingme_wetalk_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/pingme_wetalk_loon.js",
   "desc": "PingMe 与 WeTalk 每日签到 + 5 次视频奖励，自动获取 CK。两 App 逻辑相同，Loon 版合并在一个插件里：PingMe 每天 08:25、WeTalk 每天 08:55。QX 版为两个独立重写。基于 ZenmoFeiShi/Qx 的 pingme.js / wetalk.js v1.0.1 适配。"
  },
  "Quantumult X|中国移动净化": {
@@ -247,7 +247,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "重启中国移动 App 即可生效"
   ],
   "mitm": "client.app.coc.10086.cn, res.app.coc.10086.cn",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_ad_clean_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_ad_clean_loon.js",
   "desc": "中国移动 App 净化：去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词。基于 ZenmoFeiShi/Qx 的 cmcc-ad-clean v1.0.0 适配。"
  },
  "Loon|中国移动净化": {
@@ -260,7 +260,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "重启中国移动 App 即可生效"
   ],
   "mitm": "client.app.coc.10086.cn, res.app.coc.10086.cn",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_ad_clean_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_ad_clean_loon.js",
   "desc": "中国移动 App 净化：去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词。基于 ZenmoFeiShi/Qx 的 cmcc-ad-clean v1.0.0 适配。"
  },
  "Quantumult X|拼多多净化": {
@@ -273,7 +273,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "重启拼多多 App 即可生效"
   ],
   "mitm": "api.pinduoduo.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pinduoduo_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/pinduoduo_loon.js",
   "desc": "拼多多净化：底栏精简为首页 / 聊天 / 我的，净化弹窗与推荐，拦截广告域名。基于 ZenmoFeiShi/Qx 的 Pinduoduo 适配（适配拼多多 8.29.0）。"
  },
  "Loon|拼多多净化": {
@@ -286,7 +286,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "重启拼多多 App 即可生效"
   ],
   "mitm": "api.pinduoduo.com",
-  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pinduoduo_loon.js",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/pinduoduo_loon.js",
   "desc": "拼多多净化：底栏精简为首页 / 聊天 / 我的，净化弹窗与推荐，拦截广告域名。基于 ZenmoFeiShi/Qx 的 Pinduoduo 适配（适配拼多多 8.29.0）。"
  },
  "Quantumult X|汽水音乐净化": {
@@ -299,7 +299,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "开关在插件设置里改"
   ],
   "mitm": "beta-luna.douyin.com, api.qishui.com, conf.qishui.com 等",
-  "source": "https://quantumultx.x77.kdns.fr/m/qishui.conf",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/docs/qx/qishui.snippet",
   "desc": "汽水音乐开屏/弹窗/播放器推广/视频流/会员弹窗净化，Jard1n + 可莉 + sooyaabo + 奶思四家合并版。"
  },
  "Loon|汽水音乐净化": {
@@ -312,7 +312,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
    "开关在插件设置里改"
   ],
   "mitm": "beta-luna.douyin.com, api.qishui.com, conf.qishui.com 等",
-  "source": "https://quantumultx.x77.kdns.fr/m/qishui.conf",
+  "source": "https://raw.githubusercontent.com/emby999/whalefall/main/docs/qx/qishui.snippet",
   "desc": "汽水音乐开屏/弹窗/播放器推广/视频流/会员弹窗净化，Jard1n + 可莉 + sooyaabo + 奶思四家合并版。"
  },
  "Quantumult X|YouTube增强": {
