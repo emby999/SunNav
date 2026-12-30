@@ -70,16 +70,16 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。原作者 xiaotaiye88。"
  },
  "Quantumult X|中国电信会员抽奖": {
-  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js?v=2.0.2, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/telecom.png, tag=电信会员抽奖, enabled=true",
+  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js?v=2.1.0, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/telecom.png, tag=电信会员抽奖, enabled=true",
   "schedule": "0 9 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
   "steps": [
    "一键导入（需已安装并信任 MitM 证书）",
-   "打开电信营业厅 App 或微信小程序进会员页抓参",
+   "打开电信 App 进会员页、金豆页、转盘页各抓一次参",
    "每天 09:00 自动运行"
   ],
-  "mitm": "waphub.189.cn, wappark.189.cn, mapi-h5.bestpay.com.cn, cdn.bestpay.cn",
+  "mitm": "waphub.189.cn, wappark.189.cn, mapi-h5.bestpay.com.cn, cdn.bestpay.cn, spanner.bestpay.com.cn, wx.sx.189.cn, wapact.189.cn",
   "source": "https://github.com/TomCatXue/MyCookieCenter",
   "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
  },
@@ -90,10 +90,10 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "updated": "2026-12-25",
   "steps": [
    "一键导入（需已安装并信任 MitM 证书）",
-   "打开电信营业厅 App 或微信小程序进会员页抓参",
+   "打开电信 App 进会员页、金豆页、转盘页各抓一次参",
    "每天 09:00 自动运行"
   ],
-  "mitm": "waphub.189.cn, wappark.189.cn, mapi-h5.bestpay.com.cn, cdn.bestpay.cn",
+  "mitm": "waphub.189.cn, wappark.189.cn, mapi-h5.bestpay.com.cn, cdn.bestpay.cn, spanner.bestpay.com.cn, wx.sx.189.cn, wapact.189.cn",
   "source": "https://github.com/TomCatXue/MyCookieCenter",
   "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
  },
