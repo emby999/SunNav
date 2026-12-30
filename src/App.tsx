@@ -10,38 +10,410 @@ import { useLanguage } from "./contexts/LanguageContext";
 
 
 type WhaleItem = { id: string; title: string; url: string; cat: string; sub: string; iconUrl: string; desc: string; rawDesc: string; label: string; search: string };
-const WhaleCard = memo(({ i }: { i: WhaleItem }) => (
-  <article>
+
+type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
+const TASK_INFO: Record<string, TaskInfo> = {
+ "Quantumult X|中国移动签到": {
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_sign_loon.js?v=2.3.8, tag=中国移动签到, enabled=true",
+  "schedule": "每天 08:05",
+  "version": "v2.3.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "依次登录每个中国移动账号，打开中国移动 App → 我的 → 签到有礼，进入签到页一次完成抓参",
+   "每个账号抓参成功会弹通知，之后每天 08:05 自动签到"
+  ],
+  "mitm": "wx.10086.cn, client.app.coc.10086.cn",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_sign_loon.js",
+  "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
+ },
+ "Loon|中国移动签到": {
+  "task": null,
+  "schedule": "每天 08:05",
+  "version": "v2.3.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "依次登录每个中国移动账号，打开中国移动 App → 我的 → 签到有礼，进入签到页一次完成抓参",
+   "每个账号抓参成功会弹通知，之后每天 08:05 自动签到"
+  ],
+  "mitm": "wx.10086.cn, client.app.coc.10086.cn",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_sign_loon.js",
+  "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
+ },
+ "Quantumult X|中国联通签到": {
+  "task": "15 8 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.js, tag=中国联通签到, enabled=true",
+  "schedule": "15 8 * * *",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开中国联通 App 一次完成抓参",
+   "每天 08:15 自动运行，开关和时间在插件设置里改"
+  ],
+  "mitm": "loginxx.10010.com, m.client.10010.com, activity.10010.com, act.10010.com",
+  "source": "https://github.com/xiaotaiye88/qx-jd-scripts",
+  "desc": "联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。原作者 xiaotaiye88。"
+ },
+ "Loon|中国联通签到": {
+  "task": null,
+  "schedule": "15 8 * * *",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开中国联通 App 一次完成抓参",
+   "每天 08:15 自动运行，开关和时间在插件设置里改"
+  ],
+  "mitm": "loginxx.10010.com, m.client.10010.com, activity.10010.com, act.10010.com",
+  "source": "https://github.com/xiaotaiye88/qx-jd-scripts",
+  "desc": "联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。原作者 xiaotaiye88。"
+ },
+ "Quantumult X|中国电信会员抽奖": {
+  "task": "0 9 * * * https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/telecom/telecom_draw.js, tag=电信会员抽奖, enabled=true",
+  "schedule": "0 9 * * *",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开电信营业厅 App 或微信小程序进会员页抓参",
+   "每天 09:00 自动运行"
+  ],
+  "mitm": "waphub.189.cn, wappark.189.cn, mapi-h5.bestpay.com.cn, cdn.bestpay.cn",
+  "source": "https://github.com/TomCatXue/MyCookieCenter",
+  "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
+ },
+ "Loon|中国电信会员抽奖": {
+  "task": null,
+  "schedule": "0 9 * * *",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开电信营业厅 App 或微信小程序进会员页抓参",
+   "每天 09:00 自动运行"
+  ],
+  "mitm": "waphub.189.cn, wappark.189.cn, mapi-h5.bestpay.com.cn, cdn.bestpay.cn",
+  "source": "https://github.com/TomCatXue/MyCookieCenter",
+  "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
+ },
+ "Quantumult X|拼多多打卡": {
+  "task": "18 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.2.0, tag=拼多多打卡, enabled=true",
+  "schedule": "每天 08:18",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开拼多多，进入百亿补贴会员打卡页一次完成抓参",
+   "之后每天 08:18 自动打卡，也可在插件里手动运行"
+  ],
+  "mitm": "m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pdddk_loon.js",
+  "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
+ },
+ "Loon|拼多多打卡": {
+  "task": null,
+  "schedule": "每天 08:18",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开拼多多，进入百亿补贴会员打卡页一次完成抓参",
+   "之后每天 08:18 自动打卡，也可在插件里手动运行"
+  ],
+  "mitm": "m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pdddk_loon.js",
+  "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
+ },
+ "Quantumult X|拼多多多多果园": {
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.js, tag=多多果园, enabled=true",
+  "schedule": "30 7,12,19 * * *",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开多多果园（微信小程序或 App）一次完成抓参",
+   "每天 7:30/12:30/19:30 自动运行"
+  ],
+  "mitm": "mobile.yangkeduo.com, api.pinduoduo.com, *.yangkeduo.com",
+  "source": "https://github.com/xiaotaiye88/qx-jd-scripts",
+  "desc": "多多果园三餐领水、滴水壶、达标任务、好友偷水、自动浇水。原作者 xiaotaiye88。"
+ },
+ "Loon|拼多多多多果园": {
+  "task": null,
+  "schedule": "30 7,12,19 * * *",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开多多果园（微信小程序或 App）一次完成抓参",
+   "每天 7:30/12:30/19:30 自动运行"
+  ],
+  "mitm": "mobile.yangkeduo.com, api.pinduoduo.com, *.yangkeduo.com",
+  "source": "https://github.com/xiaotaiye88/qx-jd-scripts",
+  "desc": "多多果园三餐领水、滴水壶、达标任务、好友偷水、自动浇水。原作者 xiaotaiye88。"
+ },
+ "Quantumult X|京东积分换话费": {
+  "task": "38 2,15 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_dwapp.qx.js?v=v202611260704, tag=积分换话费, enabled=true",
+  "schedule": "每天 02:38 / 15:38",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开京东 App 随便逛逛，自动抓 Cookie",
+   "每天 02:38、15:38 自动运行"
+  ],
+  "mitm": "api.m.jd.com, sh.jd.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/jd_dwapp_loon.js",
+  "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
+ },
+ "Loon|京东积分换话费": {
+  "task": null,
+  "schedule": "每天 02:38 / 15:38",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开京东 App 随便逛逛，自动抓 Cookie",
+   "每天 02:38、15:38 自动运行"
+  ],
+  "mitm": "api.m.jd.com, sh.jd.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/jd_dwapp_loon.js",
+  "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
+ },
+ "Quantumult X|QQ音乐签到": {
+  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/qqmusic.js?v=2.0.1, tag=QQ音乐全部任务, enabled=true",
+  "schedule": "每 5 分钟",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开 QQ 音乐，进入金币签到页一次完成抓参",
+   "之后每 5 分钟自动签到、领奖、抽奖，也可在插件里手动运行"
+  ],
+  "mitm": "u6.y.qq.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/qqmusic_loon.js",
+  "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
+ },
+ "Loon|QQ音乐签到": {
+  "task": null,
+  "schedule": "每 5 分钟",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "打开 QQ 音乐，进入金币签到页一次完成抓参",
+   "之后每 5 分钟自动签到、领奖、抽奖，也可在插件里手动运行"
+  ],
+  "mitm": "u6.y.qq.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/qqmusic_loon.js",
+  "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
+ },
+ "Quantumult X|PingMe & WeTalk 签到": {
+  "task": "25 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js?v=1.0.1, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js?v=1.0.1, tag=WeTalk签到与5次视频, enabled=true",
+  "schedule": "每天 08:25 / 08:55",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "分别打开 PingMe、WeTalk App 进一次首页完成抓参",
+   "之后每天自动签到并领 5 次视频奖励"
+  ],
+  "mitm": "api.pingmeapp.net, api.wetalkapp.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pingme_wetalk_loon.js",
+  "desc": "PingMe 与 WeTalk 每日签到 + 5 次视频奖励，自动获取 CK。两 App 逻辑相同，Loon 版合并在一个插件里：PingMe 每天 08:25、WeTalk 每天 08:55。QX 版为两个独立重写。基于 ZenmoFeiShi/Qx 的 pingme.js / wetalk.js v1.0.1 适配。"
+ },
+ "Loon|PingMe & WeTalk 签到": {
+  "task": null,
+  "schedule": "每天 08:25 / 08:55",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "分别打开 PingMe、WeTalk App 进一次首页完成抓参",
+   "之后每天自动签到并领 5 次视频奖励"
+  ],
+  "mitm": "api.pingmeapp.net, api.wetalkapp.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pingme_wetalk_loon.js",
+  "desc": "PingMe 与 WeTalk 每日签到 + 5 次视频奖励，自动获取 CK。两 App 逻辑相同，Loon 版合并在一个插件里：PingMe 每天 08:25、WeTalk 每天 08:55。QX 版为两个独立重写。基于 ZenmoFeiShi/Qx 的 pingme.js / wetalk.js v1.0.1 适配。"
+ },
+ "Quantumult X|中国移动净化": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启中国移动 App 即可生效"
+  ],
+  "mitm": "client.app.coc.10086.cn, res.app.coc.10086.cn",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_ad_clean_loon.js",
+  "desc": "中国移动 App 净化：去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词。基于 ZenmoFeiShi/Qx 的 cmcc-ad-clean v1.0.0 适配。"
+ },
+ "Loon|中国移动净化": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启中国移动 App 即可生效"
+  ],
+  "mitm": "client.app.coc.10086.cn, res.app.coc.10086.cn",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/cmcc_ad_clean_loon.js",
+  "desc": "中国移动 App 净化：去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词。基于 ZenmoFeiShi/Qx 的 cmcc-ad-clean v1.0.0 适配。"
+ },
+ "Quantumult X|拼多多净化": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启拼多多 App 即可生效"
+  ],
+  "mitm": "api.pinduoduo.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pinduoduo_loon.js",
+  "desc": "拼多多净化：底栏精简为首页 / 聊天 / 我的，净化弹窗与推荐，拦截广告域名。基于 ZenmoFeiShi/Qx 的 Pinduoduo 适配（适配拼多多 8.29.0）。"
+ },
+ "Loon|拼多多净化": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启拼多多 App 即可生效"
+  ],
+  "mitm": "api.pinduoduo.com",
+  "source": "https://raw.githubusercontent.com/emby77/whalefall/main/pinduoduo_loon.js",
+  "desc": "拼多多净化：底栏精简为首页 / 聊天 / 我的，净化弹窗与推荐，拦截广告域名。基于 ZenmoFeiShi/Qx 的 Pinduoduo 适配（适配拼多多 8.29.0）。"
+ },
+ "Quantumult X|汽水音乐净化": {
+  "task": null,
+  "schedule": "常驻",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "开关在插件设置里改"
+  ],
+  "mitm": "beta-luna.douyin.com, api.qishui.com, conf.qishui.com 等",
+  "source": "https://quantumultx.x77.kdns.fr/m/qishui.conf",
+  "desc": "汽水音乐开屏/弹窗/播放器推广/视频流/会员弹窗净化，Jard1n + 可莉 + sooyaabo + 奶思四家合并版。"
+ },
+ "Loon|汽水音乐净化": {
+  "task": null,
+  "schedule": "常驻",
+  "version": "v1.0.0",
+  "updated": "2026-12-25",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "开关在插件设置里改"
+  ],
+  "mitm": "beta-luna.douyin.com, api.qishui.com, conf.qishui.com 等",
+  "source": "https://quantumultx.x77.kdns.fr/m/qishui.conf",
+  "desc": "汽水音乐开屏/弹窗/播放器推广/视频流/会员弹窗净化，Jard1n + 可莉 + sooyaabo + 奶思四家合并版。"
+ },
+ "Quantumult X|YouTube增强": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启对应 App 即可生效"
+  ],
+  "mitm": "*.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com",
+  "source": "https://github.com/ZenmoFeiShi/Qx",
+  "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译。基于 ZenmoFeiShi/Qx 适配，Loon 版运行时拉取上游最新版。"
+ },
+ "Loon|YouTube增强": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启对应 App 即可生效"
+  ],
+  "mitm": "*.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com",
+  "source": "https://github.com/ZenmoFeiShi/Qx",
+  "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译。基于 ZenmoFeiShi/Qx 适配，Loon 版运行时拉取上游最新版。"
+ },
+ "Quantumult X|微信小程序合集净化": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启对应 App 即可生效"
+  ],
+  "mitm": "energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, apimobile.meituan.com",
+  "source": "https://github.com/ZenmoFeiShi/Qx",
+  "desc": "小桔充电、云快充、美团小程序等页面净化。基于 ZenmoFeiShi/Qx 适配，Loon 版运行时拉取上游最新版。"
+ },
+ "Loon|微信小程序合集净化": {
+  "task": null,
+  "schedule": "去广告净化",
+  "version": "v1.0.0",
+  "updated": "2026-12-24",
+  "steps": [
+   "一键导入（需已安装并信任 MitM 证书）",
+   "重启对应 App 即可生效"
+  ],
+  "mitm": "energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, apimobile.meituan.com",
+  "source": "https://github.com/ZenmoFeiShi/Qx",
+  "desc": "小桔充电、云快充、美团小程序等页面净化。基于 ZenmoFeiShi/Qx 适配，Loon 版运行时拉取上游最新版。"
+ }
+};
+const copyText = async (text: string, btn?: HTMLElement | null, done = "已复制") => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch {} ta.remove();
+  }
+  if (btn) { const old = btn.textContent; btn.textContent = ok ? done : "复制失败"; setTimeout(() => { btn.textContent = old; }, 1500); }
+  return ok;
+};
+const importItem = (i: WhaleItem) => {
+  try { navigator.sendBeacon("/api/visit", JSON.stringify({ linkId: i.id })); } catch {}
+  if (i.sub === "面板" || i.sub === "共享ID" || (i.cat === "自维仓库" && i.title === "QuantumultX")) { window.open(i.url, "_blank"); return; }
+  if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
+    window.location.href = "shadowrocket://config/add/" + encodeURIComponent(i.url);
+  } else if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
+    const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
+    window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
+  } else if (i.cat === "Egern" || i.title === "Egern" || i.title === "Egern DNS") {
+    window.location.href = "egern:/profiles/new?name=" + encodeURIComponent(i.title) + "&url=" + encodeURIComponent(i.url);
+  } else if (i.cat === "Loon" || i.title === "Loon") {
+    window.location.href = "loon://import?" + (i.sub === "插件" ? "plugin=" : "sub=") + encodeURIComponent(i.url);
+  } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.title === "Clash" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
+    window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
+  } else if (i.title === "Surge") {
+    window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
+  } else { window.open(i.url, "_blank"); }
+};
+const mirrorUrl = (url: string) => {
+  const m = url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+  return m ? `https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}` : null;
+};
+const githubUrl = (url: string) => {
+  const m = url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+  return m ? `https://github.com/${m[1]}/${m[2]}/blob/${m[3]}/${m[4]}` : null;
+};
+
+const WhaleCard = memo(({ i, onOpen }: { i: WhaleItem; onOpen: (i: WhaleItem) => void }) => (
+  <article onClick={() => onOpen(i)} style={{ cursor: "pointer" }}>
     <div className="flex">
       <img className="tile" src={i.iconUrl} alt="" loading="lazy" decoding="async" width={46} height={46} onError={(e) => { const t = e.target as HTMLImageElement; if (!t.src.includes("Global.png")) t.src = "/icons/global.png"; }} />
       <div className="title">
         <b>{i.title}</b>
         <div className="data"><span>{i.cat}</span><span>·</span><span>{i.sub}</span></div>
       </div>
-      <button className="get" onClick={() => {
-        try { navigator.sendBeacon("/api/visit", JSON.stringify({ linkId: i.id })); } catch {}
-        if (i.sub === "面板" || i.sub === "共享ID" || (i.cat === "自维仓库" && i.title === "QuantumultX")) { window.open(i.url, "_blank"); return; }
-        if (i.cat === "Shadowrocket" || i.title === "Shadowrocket") {
-          window.location.href = "shadowrocket://config/add/" + encodeURIComponent(i.url);
-        } else if (i.cat === "Quantumult X" || i.title === "QuantumultX") {
-          if (!i.url.endsWith(".conf")) {
-            const cron = (i.rawDesc.match(/^([0-9*,\/\- ]+?)\s+https?:/) || [])[1] || "0 8 * * *"; const taskPayload = { task_local: [cron + " " + i.url + ", tag=" + i.title + ", enabled=true"] };
-            window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(taskPayload));
-            return;
-          }
-          const payload = { rewrite_remote: [i.url + ", tag=" + i.title + ", update-interval=86400, opt-parser=false, enabled=true"] };
-          window.location.href = "quantumult-x:///add-resource?remote-resource=" + encodeURIComponent(JSON.stringify(payload));
-        } else if (i.cat === "Egern" || i.title === "Egern" || i.title === "Egern DNS") {
-          window.location.href = "egern:/profiles/new?name=" + encodeURIComponent(i.title) + "&url=" + encodeURIComponent(i.url);
-        } else if (i.cat === "Loon" || i.title === "Loon") {
-          window.location.href = "loon://import?" + (i.sub === "插件" ? "plugin=" : "sub=") + encodeURIComponent(i.url);
-        } else if (i.cat === "Clash" || i.cat === "Clash整配" || i.title === "Clash" || i.url.endsWith(".yaml") || i.url.endsWith(".yml")) {
-          window.location.href = "clash://install-config?url=" + encodeURIComponent(i.url) + "&name=" + encodeURIComponent(i.title);
-        } else if (i.title === "Surge") {
-          window.location.href = "surge:///install-config?url=" + encodeURIComponent(i.url);
-        } else { window.open(i.url, "_blank"); }
-      }}>{i.label}</button>
-      <button className="get" onClick={async (e) => { const b = e.target as HTMLButtonElement; let ok = false; try { await navigator.clipboard.writeText(i.url); ok = true; } catch { const ta = document.createElement("textarea"); ta.value = i.url; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch {} ta.remove(); } b.textContent = ok ? "已复制" : "复制失败"; setTimeout(() => { b.textContent = "复制"; }, 1500); }}>复制</button>
+      <button className="get" onClick={(e) => { e.stopPropagation(); importItem(i); }}>{i.label}</button>
+      <button className="get" onClick={(e) => { e.stopPropagation(); copyText(i.url, e.currentTarget); }}>复制</button>
     </div>
     {i.desc ? <p className="desc">{i.desc}</p> : null}
   </article>
@@ -88,6 +460,11 @@ const App: React.FC = () => {
   const handleOpenSettings = useCallback(() => navigate("/admin"), [navigate]);
   const [themeChoice, setThemeChoice] = useState(() => { try { return localStorage.getItem("oceanTheme") || "auto"; } catch { return "auto"; } });
   const [themeOpen, setThemeOpen] = useState(false);
+  const [detail, setDetail] = useState<WhaleItem | null>(null);
+  const [detailText, setDetailText] = useState<string>("");
+  const [showRules, setShowRules] = useState(false);
+  const [showTask, setShowTask] = useState(false);
+  useEffect(() => { setDetailText(""); setShowRules(false); setShowTask(false); if (!detail || !/\.(conf|snippet|plugin|yaml|yml|js)(\?|$)/.test(detail.url)) return; let live = true; fetch(detail.url).then(r => r.ok ? r.text() : "").then(t => { if (live) setDetailText(t.slice(0, 60000)); }).catch(() => {}); return () => { live = false; }; }, [detail]);
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -277,6 +654,15 @@ const App: React.FC = () => {
         .whale .linkgroup button span{margin:auto;color:var(--muted);font-size:14px}
         .whale .linkgroup button.chosen{color:var(--blue);font-weight:650}
         .whale .sheet p{color:var(--muted);font-size:14px;line-height:1.6}
+        
+        .whale .sheet.detail{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+        .whale .ddesc{color:var(--ink);font-size:14px;line-height:1.65;margin:14px 0 0;word-break:break-word}
+        .whale .steps{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 0;padding-left:20px}
+        .whale .primary{display:block;width:100%;height:50px;margin-top:16px;border:none;border-radius:16px;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+        .whale .fold{margin-top:12px;background:var(--pale);border-radius:16px;padding:4px 16px}
+        .whale .foldhead{display:flex;width:100%;justify-content:space-between;align-items:center;padding:13px 2px;font-size:14px;font-weight:650;color:var(--ink);background:none;border:none;cursor:pointer;text-align:left}
+        .whale .foldhead span{color:var(--muted);font-weight:500;font-size:13px}
+        .whale .fold pre{margin:0 0 14px;padding:12px;background:var(--paper);border-radius:12px;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;color:var(--ink)}
         @media(min-width:700px){.whale #list{grid-template-columns:1fr 1fr}.whale header{height:266px}.whale .stick{margin-top:-34px}.whale h1{margin-top:31px}}
       `}</style>
       <div className="whale" data-theme={resolvedTheme}>
@@ -307,9 +693,42 @@ const App: React.FC = () => {
         <div className="wrap">
           <div className="row"><b>{activeCat}<small>{visibleItems.length}</small></b></div>
           <div id="list">
-            {visibleItems.map((i) => <WhaleCard key={i.cat + i.id} i={i} />)}
+            {visibleItems.map((i) => <WhaleCard key={i.cat + i.id} i={i} onOpen={setDetail} />)}
           </div>
         </div>
+        
+        {detail ? (() => {
+          const info = TASK_INFO[detail.cat + "|" + detail.title] || {};
+          const task = info.task || null;
+          const mirror = mirrorUrl(detail.url); const gh = githubUrl(detail.url);
+          const hostLines = detailText.split("\n").filter(l => /^hostname\s*=/.test(l.trim()) || /^#!mitm/.test(l.trim()));
+          const ruleLines = detailText.split("\n").filter(l => l.trim() && !l.trim().startsWith("#"));
+          const meta = [detail.cat + " · " + detail.sub, info.updated ? "更新 " + info.updated : "", info.version || ""].filter(Boolean).join(" · ");
+          return (<>
+            <div className="veil" onClick={() => setDetail(null)} />
+            <div className="sheet detail">
+              <div className="grab" />
+              <div className="flex">
+                <img className="tile" src={detail.iconUrl} alt="" width={52} height={52} onError={(e) => { const t = e.target as HTMLImageElement; if (!t.src.includes("global.png")) t.src = "/icons/global.png"; }} />
+                <div className="title"><b style={{ fontSize: 19 }}>{detail.title}</b><div className="data"><span>{meta}</span></div></div>
+                <button className="x" onClick={() => setDetail(null)}>✕</button>
+              </div>
+              {(info.desc || detail.desc) ? <p className="ddesc">{info.desc || detail.desc}</p> : null}
+              {info.steps?.length ? <ol className="steps">{info.steps.map((s, n) => <li key={n}>{s}</li>)}</ol> : null}
+              <button className="primary" onClick={() => importItem(detail)}>一键导入</button>
+              <div className="linkgroup" style={{ marginTop: 12 }}>
+                {task ? <button onClick={(e) => copyText(task, e.currentTarget, "已复制定时任务")}>复制定时任务<span>{info.schedule || ""} · 粘贴至 [task_local]</span></button> : null}
+                <button onClick={(e) => copyText(detail.url, e.currentTarget)}>复制订阅链接</button>
+                {mirror ? <button onClick={(e) => copyText(mirror, e.currentTarget)}>复制备用链接<span>jsdelivr 镜像</span></button> : null}
+                {gh ? <button onClick={() => window.open(gh, "_blank")}>GitHub 源文件<span>↗</span></button> : null}
+                <button onClick={() => window.open(detail.url, "_blank")}>查看原文<span>↗</span></button>
+              </div>
+              {task ? <div className="fold"><button className="foldhead" onClick={() => setShowTask(!showTask)}>定时任务行<span>{showTask ? "收起" : "展开"}</span></button>{showTask ? <pre>{task}</pre> : null}</div> : null}
+              {info.mitm ? <div className="fold"><div className="foldhead">MITM hostname</div><pre>{info.mitm}</pre></div> : hostLines.length ? <div className="fold"><div className="foldhead">MITM hostname</div><pre>{hostLines.join("\n")}</pre></div> : null}
+              {ruleLines.length ? <div className="fold"><button className="foldhead" onClick={() => setShowRules(!showRules)}>重写规则（{ruleLines.length} 行）<span>{showRules ? "收起" : "展开"}</span></button>{showRules ? <pre>{ruleLines.join("\n")}</pre> : null}</div> : null}
+            </div>
+          </>);
+        })() : null}
         {themeOpen ? (<>
           <div className="veil" onClick={() => setThemeOpen(false)} />
           <div className="sheet">
