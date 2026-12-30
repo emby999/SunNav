@@ -14,7 +14,7 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
 const TASK_INFO: Record<string, TaskInfo> = {
  "Quantumult X|中国移动签到": {
-  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.12, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动签到, argument=sign, enabled=true\n58 7 * * 3 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.12, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周三抢券, argument=wedgrab, enabled=true\n5 12 * * 6 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.12, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周六抽奖, argument=draw, enabled=true\n5 9 * * 0 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.12, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周日抽奖, argument=draw, enabled=true",
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#sign, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动签到, enabled=true\n58 7 * * 3 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#wedgrab, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周三抢券, enabled=true\n5 12 * * 6 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#draw, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周六抽奖, enabled=true\n5 9 * * 0 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#draw, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周日抽奖, enabled=true",
   "schedule": "每天 08:05",
   "version": "v2.3.11",
   "updated": "2026-12-30",
@@ -126,7 +126,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Quantumult X|拼多多多多果园": {
-  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.8, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=多多果园, enabled=true\n5 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.8, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=水滴瓶, argument=bottle, enabled=true",
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.9, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=多多果园, enabled=true\n5 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.9#bottle, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=水滴瓶, enabled=true",
   "schedule": "30 7,12,19 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -210,7 +210,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
  },
  "Quantumult X|PingMe & WeTalk 签到": {
-  "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/pingme.png, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/pingme.png, tag=WeTalk签到与5次视频, enabled=true",
+  "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/pingme.png, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/wetalk.png, tag=WeTalk签到与5次视频, enabled=true",
   "schedule": "每天 08:25 / 08:55",
   "version": "v1.0.0",
   "updated": "2026-12-24",
