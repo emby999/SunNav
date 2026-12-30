@@ -14,9 +14,9 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
 const TASK_INFO: Record<string, TaskInfo> = {
  "Quantumult X|中国移动签到": {
-  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.10, tag=中国移动签到, enabled=true",
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.9, tag=中国移动签到, enabled=true",
   "schedule": "每天 08:05",
-  "version": "v2.3.10",
+  "version": "v2.3.9",
   "updated": "2026-12-30",
   "steps": [
    "一键导入（需已安装并信任 MitM 证书）",
@@ -98,7 +98,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
  },
  "Quantumult X|拼多多打卡": {
-  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.0, tag=拼多多打卡, enabled=true",
+  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.1, tag=拼多多打卡, enabled=true",
   "schedule": "每天 08:18",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -126,7 +126,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Quantumult X|拼多多多多果园": {
-  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js, tag=多多果园, enabled=true",
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.1, tag=多多果园, enabled=true",
   "schedule": "30 7,12,19 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
