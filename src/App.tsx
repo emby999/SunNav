@@ -14,7 +14,7 @@ type WhaleItem = { id: string; title: string; url: string; cat: string; sub: str
 type TaskInfo = { task?: string | null; schedule?: string; version?: string; updated?: string; steps?: string[]; mitm?: string; source?: string; desc?: string };
 const TASK_INFO: Record<string, TaskInfo> = {
  "Quantumult X|中国移动签到": {
-  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#sign, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动签到, enabled=true\n58 7 * * 3 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#wedgrab, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周三抢券, enabled=true\n5 12 * * 6 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#draw, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周六抽奖, enabled=true\n5 9 * * 0 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#draw, img-url=https://x7.x77.kdns.fr/icons/10086.png, tag=中国移动周日抽奖, enabled=true",
+  "task": "5 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#sign, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/10086.png, tag=中国移动签到, enabled=true\n58 7 * * 3 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#wedgrab, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/10086.png, tag=中国移动周三抢券, enabled=true\n5 12 * * 6 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#draw, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/10086.png, tag=中国移动周六抽奖, enabled=true\n5 9 * * 0 https://raw.githubusercontent.com/emby999/whalefall/main/cmcc_sign_loon.js?v=2.3.13#draw, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/10086.png, tag=中国移动周日抽奖, enabled=true",
   "schedule": "每天 08:05",
   "version": "v2.3.11",
   "updated": "2026-12-30",
@@ -42,7 +42,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "中国移动 App 签到有礼自动签到：每天 08:05 签到并领取累计任务奖励，CK 失效自动刷新，风控静默期自动等待。Loon 版支持多账号（按手机号分账号抓参、依次签到），QX 版为单账号。含周三充值日打卡、周末拓展活动（周六游戏中心/追剧领福利/玩游戏抽话费）、AI豆任务、AI豆苗养成记；AI豆兑换话费券与限时秒杀默认关（关时只查余额/活动，豆够了自己开兑换）。插件内有独立开关，每个号只发一条汇总通知。基于 ZenmoFeiShi/Qx 适配，活动移植自 mli84。"
  },
  "Quantumult X|中国联通签到": {
-  "task": "15 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/unicom10010.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/unicom.png, tag=中国联通签到, enabled=true",
+  "task": "15 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/unicom10010.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/unicom.png, tag=中国联通签到, enabled=true",
   "schedule": "15 8 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -70,7 +70,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。原作者 xiaotaiye88。"
  },
  "Quantumult X|中国电信会员抽奖": {
-  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js?v=1.8.3, img-url=https://x7.x77.kdns.fr/icons/telecom.png, tag=电信会员抽奖, enabled=true",
+  "task": "0 9 * * * https://raw.githubusercontent.com/emby999/whalefall/main/telecom_draw.js?v=1.8.3, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/telecom.png, tag=电信会员抽奖, enabled=true",
   "schedule": "0 9 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -98,7 +98,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
  },
  "Quantumult X|拼多多打卡": {
-  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.3, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=拼多多打卡, enabled=true",
+  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.3, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/pdd.png, tag=拼多多打卡, enabled=true",
   "schedule": "每天 08:18",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -126,7 +126,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Quantumult X|拼多多多多果园": {
-  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.9, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=多多果园, enabled=true\n5 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.9#bottle, img-url=https://x7.x77.kdns.fr/icons/pdd.png, tag=水滴瓶, enabled=true",
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.9, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/pdd.png, tag=多多果园, enabled=true\n5 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.9#bottle, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/pdd.png, tag=水滴瓶, enabled=true",
   "schedule": "30 7,12,19 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
@@ -154,7 +154,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "多多果园三餐领水、滴水壶、达标任务、好友偷水、自动浇水。原作者 xiaotaiye88。"
  },
  "Quantumult X|京东积分换话费": {
-  "task": "38 2,15 * * * https://raw.githubusercontent.com/emby999/whalefall/main/jd_dwapp.qx.js?v=v20261230, img-url=https://x7.x77.kdns.fr/icons/jd.png, tag=积分换话费, enabled=true",
+  "task": "38 2,15 * * * https://raw.githubusercontent.com/emby999/whalefall/main/jd_dwapp.qx.js?v=v20261230, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/jd.png, tag=积分换话费, enabled=true",
   "schedule": "每天 02:38 / 15:38",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -182,7 +182,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
  },
  "Quantumult X|QQ音乐签到": {
-  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.0.1, img-url=https://x7.x77.kdns.fr/icons/qqmusic.png, tag=QQ音乐全部任务, enabled=true",
+  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/qqmusic.png, tag=QQ音乐全部任务, enabled=true",
   "schedule": "每 5 分钟",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -210,7 +210,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
  },
  "Quantumult X|PingMe & WeTalk 签到": {
-  "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/pingme.png, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, img-url=https://x7.x77.kdns.fr/icons/wetalk.png, tag=WeTalk签到与5次视频, enabled=true",
+  "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/pingme.png, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/wetalk.png, tag=WeTalk签到与5次视频, enabled=true",
   "schedule": "每天 08:25 / 08:55",
   "version": "v1.0.0",
   "updated": "2026-12-24",
