@@ -98,7 +98,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "电信5G会员周三抽奖+权益商城幸运抽奖+权益包自动领取。原作者 TomCatXue。"
  },
  "Quantumult X|拼多多打卡": {
-  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.1, tag=拼多多打卡, enabled=true",
+  "task": "18 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdddk.js?v=1.2.2, tag=拼多多打卡, enabled=true",
   "schedule": "每天 08:18",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -126,7 +126,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "拼多多每日自动打卡：进入百亿补贴会员打卡页一次自动获取或刷新 CK，之后每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。"
  },
  "Quantumult X|拼多多多多果园": {
-  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.1, tag=多多果园, enabled=true",
+  "task": "30 7,12,19 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pdd_manor.js?v=1.0.2, tag=多多果园, enabled=true",
   "schedule": "30 7,12,19 * * *",
   "version": "v1.0.0",
   "updated": "2026-12-25",
