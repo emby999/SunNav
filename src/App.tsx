@@ -165,7 +165,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   ],
   "mitm": "u6.y.qq.com",
   "source": "https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic_loon.js",
-  "desc": "QQ音乐全部任务 v2.4.0：签到、每日模块（任务中心/福利站/星愿礼券/旅程激励/月里程碑/月度好礼/臻享抽奖/乐迷守护上报）、金币中心与定时宝箱领奖、吃饭睡觉打卡、收藏关注行为任务、抽奖；听歌看视频需 App 内完成。每 5 分钟串行一轮。"
+  "desc": "QQ音乐全部任务 v2.4.1：签到、每日模块（任务中心/福利站/星愿礼券/旅程激励/月里程碑/月度好礼/臻享抽奖/乐迷守护上报）、金币中心与定时宝箱领奖、吃饭睡觉打卡、收藏关注行为任务、抽奖；听歌看视频需 App 内完成。每 5 分钟串行一轮。"
  },
  "Loon|QQ音乐签到": {
   "task": null,
@@ -179,7 +179,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   ],
   "mitm": "u6.y.qq.com",
   "source": "https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic_loon.js",
-  "desc": "QQ音乐全部任务 v2.4.0：签到、每日模块（任务中心/福利站/星愿礼券/旅程激励/月里程碑/月度好礼/臻享抽奖/乐迷守护上报）、金币中心与定时宝箱领奖、吃饭睡觉打卡、收藏关注行为任务、抽奖；听歌看视频需 App 内完成。每 5 分钟串行一轮。"
+  "desc": "QQ音乐全部任务 v2.4.1：签到、每日模块（任务中心/福利站/星愿礼券/旅程激励/月里程碑/月度好礼/臻享抽奖/乐迷守护上报）、金币中心与定时宝箱领奖、吃饭睡觉打卡、收藏关注行为任务、抽奖；听歌看视频需 App 内完成。每 5 分钟串行一轮。"
  },
  "Quantumult X|PingMe & WeTalk 签到": {
   "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/pingme.png, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/wetalk.png, tag=WeTalk签到与5次视频, enabled=true",
