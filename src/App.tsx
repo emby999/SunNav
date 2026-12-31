@@ -154,7 +154,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
  },
  "Quantumult X|QQ音乐签到": {
-  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/qqmusic.png, tag=QQ音乐全部任务, enabled=true",
+  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.4.0, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/qqmusic.png, tag=QQ音乐全部任务, enabled=true",
   "schedule": "每 5 分钟",
   "version": "v1.0.0",
   "updated": "2026-12-24",
@@ -165,7 +165,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   ],
   "mitm": "u6.y.qq.com",
   "source": "https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic_loon.js",
-  "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
+  "desc": "QQ音乐全部任务 v2.4.0：签到、每日模块（任务中心/福利站/星愿礼券/旅程激励/月里程碑/月度好礼/臻享抽奖/乐迷守护上报）、金币中心与定时宝箱领奖、吃饭睡觉打卡、收藏关注行为任务、抽奖；听歌看视频需 App 内完成。每 5 分钟串行一轮。"
  },
  "Loon|QQ音乐签到": {
   "task": null,
@@ -179,7 +179,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   ],
   "mitm": "u6.y.qq.com",
   "source": "https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic_loon.js",
-  "desc": "QQ音乐每日签到、续期、抽奖，复查并领取已达标奖励；听歌、收藏、看视频等任务需在客户端完成，累计视频合并显示进度。每 5 分钟自动运行一轮。基于 ZenmoFeiShi/Qx 的 qqmusic.js v2.0.1 适配。"
+  "desc": "QQ音乐全部任务 v2.4.0：签到、每日模块（任务中心/福利站/星愿礼券/旅程激励/月里程碑/月度好礼/臻享抽奖/乐迷守护上报）、金币中心与定时宝箱领奖、吃饭睡觉打卡、收藏关注行为任务、抽奖；听歌看视频需 App 内完成。每 5 分钟串行一轮。"
  },
  "Quantumult X|PingMe & WeTalk 签到": {
   "task": "25 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/pingme.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/pingme.png, tag=PingMe签到与5次视频, enabled=true\n55 8 * * * https://raw.githubusercontent.com/emby999/whalefall/main/wetalk.js?v=1.0.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/wetalk.png, tag=WeTalk签到与5次视频, enabled=true",
