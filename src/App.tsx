@@ -154,7 +154,7 @@ const TASK_INFO: Record<string, TaskInfo> = {
   "desc": "京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie，多账号按 pt_pin 去重。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大，首次运行加载稍慢。"
  },
  "Quantumult X|QQ音乐签到": {
-  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.4.0, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/qqmusic.png, tag=QQ音乐全部任务, enabled=true",
+  "task": "0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/emby999/whalefall/main/qqmusic.js?v=2.4.1, img-url=https://raw.githubusercontent.com/emby999/whalefall/main/icons/qqmusic.png, tag=QQ音乐全部任务, enabled=true",
   "schedule": "每 5 分钟",
   "version": "v1.0.0",
   "updated": "2026-12-24",
